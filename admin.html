@@ -237,7 +237,7 @@
         '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
         '<h4 style="margin:0">' + esc(o.code || "") + ' — ' + esc(o.productName || "طلب") + '</h4>' +
         '<span class="pill ' + (o.status || "new") + '">' + (STATUS[o.status] || "جديد") + '</span></div>' +
-        '<div class="meta">' + esc(o.name || "") + ' · ' + esc(o.phone || "") + '
+        '<div class="meta">' + esc(o.name || "") + ' · ' + esc(o.phone || "") +
         (o.governorate ? ' · ' + esc(o.governorate) : "") + (o.quantity ? ' · الكمية ' + esc(o.quantity) : "") + '</div>' +
         '<div class="meta">' + esc(o.address || "") + '</div>' +
         (o.notes ? '<div class="meta">ملاحظات: ' + esc(o.notes) + '</div>' : "") +
