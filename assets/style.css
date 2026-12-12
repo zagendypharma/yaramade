@@ -232,5 +232,5 @@ input:focus,textarea:focus,select:focus{outline:2px solid #E5C4B6;border-color:v
 .lb-close{top:14px;inset-inline-start:14px}
 .lb-prev{inset-inline-end:14px;top:50%;transform:translateY(-50%)}
 .lb-next{inset-inline-start:14px;top:50%;transform:translateY(-50%)}
-.lb-count{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#F3E7E1;font-size:.85rem}
+.lb-count{direction:ltr;position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#F3E7E1;font-size:.85rem}
 body.lb-open{overflow:hidden}
