@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الطلب — صنع بحب</title>
+<meta name="description" content="ابعتي طلبك: الاسم والتليفون والعنوان والكمية. السعر عند التواصل على واتساب.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://yaramade.web.app/checkout.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صنع بحب — كروشيه دكتورة يارا">
+<meta property="og:title" content="الطلب — صنع بحب — كروشيه دكتورة يارا">
+<meta property="og:description" content="ابعتي طلبك: الاسم والتليفون والعنوان والكمية. السعر عند التواصل على واتساب.">
+<meta property="og:image" content="https://yaramade.web.app/assets/img/og.png">
+<meta property="og:url" content="https://yaramade.web.app/checkout.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الطلب — صنع بحب — كروشيه دكتورة يارا">
+<meta name="twitter:description" content="ابعتي طلبك: الاسم والتليفون والعنوان والكمية. السعر عند التواصل على واتساب.">
+<meta name="twitter:image" content="https://yaramade.web.app/assets/img/og.png">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/img/hero.svg">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.2"/><path d="M4.6 8.5c5 2 10.5 3 14.8 1.2M3.9 13.2c5.2-1.6 10.8-.6 15 2.4M7.2 19.2C9 13.5 12.3 8.4 17 5.2"/></svg>
+      </span>
+      <span>
+        <span class="brand-name" data-brand>صنع بحب</span>
+        <span class="brand-sub" data-brandsub>كروشيه دكتورة يارا</span>
+      </span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-sm btn-ghost" href="index.html#products">المنتجات</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="max-width:720px;padding-top:26px">
+  <a class="back-link" href="#" id="backLink">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+    رجوع للمنتج
+  </a>
+  <h1 style="font-size:clamp(1.5rem,5vw,2rem);margin-top:6px">بيانات الطلب</h1>
+  <p class="muted small">الطلب بيوصل للأدمن على طول. بنتواصل معاك على التليفون أو واتساب لتأكيد المقاس والسعر ومدة التنفيذ.</p>
+
+  <div class="item" id="summary" style="margin-bottom:18px;display:none">
+    <img id="sumImg" src="assets/img/hero.svg" alt="">
+    <div class="grow">
+      <h4 id="sumName">…</h4>
+      <div class="meta" id="sumMeta">السعر عند التواصل على واتساب</div>
+    </div>
+  </div>
+
+  <form class="form-card" id="orderForm" novalidate>
+    <div class="field" id="f-name">
+      <label for="name">الاسم بالكامل</label>
+      <input type="text" id="name" autocomplete="name" placeholder="اسمك زي ما تحب ننادي بيه">
+      <div class="err">اكتب الاسم (٣ حروف على الأقل).</div>
+    </div>
+
+    <div class="row2">
+      <div class="field" id="f-phone">
+        <label for="phone">رقم الموبايل <span class="hint">(واتساب لو متاح)</span></label>
+        <input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <div class="err">رقم موبايل مصري مكوّن من ١١ رقم.</div>
+      </div>
+      <div class="field" id="f-gov">
+        <label for="gov">المحافظة</label>
+        <select id="gov"><option value="">اختاري المحافظة</option></select>
+        <div class="err">اختاري المحافظة.</div>
+      </div>
+    </div>
+
+    <div class="field" id="f-addr">
+      <label for="addr">العنوان بالتفصيل</label>
+      <textarea id="addr" autocomplete="street-address" placeholder="المدينة أو القرية، الشارع، رقم العمارة، علامة مميزة"></textarea>
+      <div class="err">اكتب العنوان بالتفصيل (١٠ حروف على الأقل).</div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="qty2">الكمية</label>
+        <input type="number" id="qty2" value="1" min="1" max="20" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="notes">ملاحظات <span class="hint">(اختياري)</span></label>
+        <input type="text" id="notes" placeholder="لون، مقاس، أو أي تفاصيل">
+      </div>
+    </div>
+
+    <button class="btn btn-block" type="submit" id="submitBtn">ابعتي الطلب</button>
+    <p class="small muted" style="margin:12px 0 0;text-align:center">الدفع فودافون كاش أو إنستاباي — بعد ما نتفق على التفاصيل.</p>
+  </form>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div><strong data-brand>صنع بحب</strong> — <span data-brandsub>كروشيه دكتورة يارا</span></div>
+    <div class="small">السعر عند التواصل على واتساب · <a href="https://www.tiktok.com/@madewitheloveph" target="_blank" rel="noopener">تيك توك: @madewitheloveph</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+(function () {
+  function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2600);}
+  var GOVS = ["القاهرة","الجيزة","الإسكندرية","الدقهلية","البحر الأحمر","البحيرة","الفيوم","الغربية","الإسماعيلية","المنوفية","المنيا","القليوبية","الوادي الجديد","السويس","أسوان","أسيوط","بني سويف","بورسعيد","دمياط","الشرقية","جنوب سيناء","كفر الشيخ","مطروح","الأقصر","قنا","شمال سيناء","سوهاج"];
+  var gov = document.getElementById("gov");
+  GOVS.forEach(function (g) { var o = document.createElement("option"); o.value = g; o.textContent = g; gov.appendChild(o); });
+
+  var qs = new URLSearchParams(location.search);
+  var pid = qs.get("id");
+  var qty0 = parseInt(qs.get("qty") || "1", 10);
+  if (qty0 > 0) document.getElementById("qty2").value = Math.min(20, qty0);
+  var product = null;
+
+  if (pid) {
+    Store.getProduct(pid).then(function (p) {
+      if (!p) return;
+      product = p;
+      document.getElementById("summary").style.display = "flex";
+      document.getElementById("sumImg").src = (p.images && p.images[0]) || "assets/img/hero.svg";
+      document.getElementById("sumName").textContent = p.name;
+      document.getElementById("backLink").href = "product.html?id=" + encodeURIComponent(p.id);
+      document.title = "طلب " + p.name + " — صنع بحب";
+    });
+  } else {
+    document.getElementById("backLink").href = "index.html#products";
+    document.getElementById("summary").style.display = "none";
+  }
+
+  function bad(id, on) { document.getElementById(id).classList.toggle("bad", on); }
+
+  var form = document.getElementById("orderForm");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var phone = document.getElementById("phone").value.replace(/[\s\-()]/g, "");
+    var governorate = gov.value;
+    var address = document.getElementById("addr").value.trim();
+    var qty = parseInt(document.getElementById("qty2").value || "1", 10);
+    var notes = document.getElementById("notes").value.trim();
+
+    var ok = true;
+    if (name.length < 3) { bad("f-name", true); ok = false; } else bad("f-name", false);
+    if (!/^01[0125][0-9]{8}$/.test(phone)) { bad("f-phone", true); ok = false; } else bad("f-phone", false);
+    if (!governorate) { bad("f-gov", true); ok = false; } else bad("f-gov", false);
+    if (address.length < 10) { bad("f-addr", true); ok = false; } else bad("f-addr", false);
+    if (!ok) { toast("راجعي البيانات الناقصة."); return; }
+
+    var btn = document.getElementById("submitBtn");
+    btn.disabled = true; btn.textContent = "بتبعت…";
+
+    Store.createOrder({
+      name: name, phone: phone, governorate: governorate, address: address,
+      quantity: qty, notes: notes,
+      productId: product ? product.id : "",
+      productName: product ? product.name : "طلب عام"
+    }).then(function (order) {
+      try { sessionStorage.setItem("yara_last_order", JSON.stringify(order)); } catch (err) {}
+      location.href = "thanks.html?code=" + encodeURIComponent(order.code);
+    }).catch(function (err) {
+      console.error(err);
+      btn.disabled = false; btn.textContent = "ابعتي الطلب";
+      toast("حصلت مشكلة في إرسال الطلب، جربي تاني.");
+    });
+  });
+})();
+</script>
+</body>
+</html>

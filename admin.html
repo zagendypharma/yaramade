@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الأدمن — صنع بحب</title>
+<meta name="theme-color" content="#FBF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/img/hero.svg">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.2"/><path d="M4.6 8.5c5 2 10.5 3 14.8 1.2M3.9 13.2c5.2-1.6 10.8-.6 15 2.4M7.2 19.2C9 13.5 12.3 8.4 17 5.2"/></svg>
+      </span>
+      <span>
+        <span class="brand-name" data-brand>صنع بحب</span>
+        <span class="brand-sub">لوحة التحكم</span>
+      </span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-sm btn-ghost" href="index.html">الموقع</a>
+      <button class="btn btn-sm btn-ghost" id="logoutBtn" style="display:none">خروج</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:24px;padding-bottom:60px">
+
+  <!-- login -->
+  <section id="loginView" style="max-width:420px;margin:40px auto">
+    <h1 style="font-size:1.6rem;text-align:center">دخول الأدمن</h1>
+    <p class="muted small" style="text-align:center">الصفحة دي للبراند بس. مفيش تسجيل حسابات جديدة من هنا.</p>
+    <form class="form-card" id="loginForm">
+      <div class="field">
+        <label for="email">الإيميل</label>
+        <input type="email" id="email" autocomplete="username" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="pass">الباسورد</label>
+        <input type="password" id="pass" autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button class="btn btn-block" type="submit" id="loginBtn">دخول</button>
+      <p class="small" id="loginErr" style="color:#B03A2E;margin:10px 0 0;text-align:center"></p>
+      <p class="small muted" id="demoNote" style="margin:10px 0 0;text-align:center;display:none">وضع تجريبي: الدخول شغال بأي إيميل وباسورد.</p>
+    </form>
+  </section>
+
+  <!-- app -->
+  <section id="appView" style="display:none">
+    <div class="banner" id="demoBanner" style="display:none">
+      وضع تجريبي: البيانات محفوظة في المتصفح بس، ومفيش أي حاجة منشورة. لما المشروع يتوصل بفايربيز البيانات تبقى على السيرفر.
+    </div>
+
+    <div class="admin-top">
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-panel="orders">الطلبات <span id="newCount"></span></button>
+        <button class="tab" data-panel="products">المنتجات</button>
+        <button class="tab" data-panel="settings">الإعدادات</button>
+      </div>
+      <span class="small muted" id="whoami"></span>
+    </div>
+
+    <!-- orders -->
+    <div class="panel on" id="panel-orders">
+      <div class="list" id="ordersList"></div>
+    </div>
+
+    <!-- products -->
+    <div class="panel" id="panel-products">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+        <p class="small muted" style="margin:0">المنتجات التجريبية معلّم عليها «تجريبي» — امسحيها وأضيفي منتجات يارا الحقيقية.</p>
+        <button class="btn btn-sm" id="newProductBtn">+ منتج جديد</button>
+      </div>
+
+      <div class="form-card" id="editor" style="display:none;margin-bottom:20px">
+        <h3 id="editorTitle" style="font-size:1.1rem">منتج جديد</h3>
+        <div class="field">
+          <label for="pName">اسم المنتج</label>
+          <input type="text" id="pName" placeholder="مثال: شنطة كتف كروشيه">
+        </div>
+        <div class="field">
+          <label for="pDesc">الوصف</label>
+          <textarea id="pDesc" placeholder="الخيط، المقاس، مدة التنفيذ، أي تفاصيل تحبي تقوليها"></textarea>
+        </div>
+        <div class="field">
+          <label>الصور</label>
+          <div class="thumb-row" id="thumbs"></div>
+          <label class="upload-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            ارفعي صور
+            <input type="file" id="pFiles" accept="image/*" multiple style="display:none">
+          </label>
+          <div class="small muted" style="margin-top:6px">أول صورة هي اللي تظهر في الكروت.</div>
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:400">
+            <input type="checkbox" id="pActive" checked style="width:auto"> ظاهر على الموقع
+          </label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="saveProductBtn">حفظ المنتج</button>
+          <button class="btn btn-ghost" id="cancelProductBtn">إلغاء</button>
+          <button class="btn btn-ghost" id="deleteProductBtn" style="margin-inline-start:auto;color:#B03A2E;display:none">مسح المنتج</button>
+        </div>
+      </div>
+
+      <div class="list" id="productsList"></div>
+    </div>
+
+    <!-- settings -->
+    <div class="panel" id="panel-settings">
+      <form class="form-card" id="settingsForm">
+        <div class="settings-grid">
+          <div class="field">
+            <label for="sBrand">اسم البراند</label>
+            <input type="text" id="sBrand">
+          </div>
+          <div class="field">
+            <label for="sSub">السطر اللي تحته</label>
+            <input type="text" id="sSub">
+          </div>
+        </div>
+        <div class="field">
+          <label for="sTag">الجملة الكبيرة في الرئيسية</label>
+          <input type="text" id="sTag">
+        </div>
+        <div class="field">
+          <label for="sHero">النص اللي تحتها</label>
+          <input type="text" id="sHero">
+        </div>
+        <div class="field">
+          <label for="sStory">الحكاية <span class="hint">(كل فقرة في سطر)</span></label>
+          <textarea id="sStory" style="min-height:150px"></textarea>
+        </div>
+
+        <h3 style="font-size:1.05rem;margin-top:22px">التواصل والدفع</h3>
+        <p class="small muted">الأرقام دي هي اللي بتظهر للزوار. سيبها فاضية لحد ما تتأكد.</p>
+        <div class="settings-grid">
+          <div class="field">
+            <label for="sWa">رقم واتساب <span class="hint">(بصيغة دولية، الأفضل)</span></label>
+            <input type="tel" id="sWa" inputmode="tel" placeholder="2010xxxxxxxx">
+            <div class="small muted" style="margin-top:4px">لو اتكتب، الزرار بيستخدم الرقم.</div>
+          </div>
+          <div class="field">
+            <label for="sWaUser">يوزر واتساب <span class="hint">(من غير @)</span></label>
+            <input type="text" id="sWaUser" placeholder="doctor_jimmy1">
+            <div class="small muted" style="margin-top:4px">بيستخدم لو خانة الرقم فاضية.</div>
+          </div>
+          <div class="field">
+            <label for="sVf">فودافون كاش</label>
+            <input type="tel" id="sVf" inputmode="tel" placeholder="فاضي">
+          </div>
+          <div class="field">
+            <label for="sIp">إنستاباي</label>
+            <input type="text" id="sIp" placeholder="فاضي">
+          </div>
+          <div class="field">
+            <label for="sIpName">اسم صاحب الحساب <span class="hint">(اختياري)</span></label>
+            <input type="text" id="sIpName" placeholder="اسم يظهر جنب إنستاباي">
+          </div>
+        </div>
+
+        <button class="btn" type="submit">حفظ الإعدادات</button>
+        <div class="saved-note" id="savedNote"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+(function () {
+  function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2600);}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function dt(ts){try{return new Date(ts).toLocaleString("ar-EG",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+  var STATUS = {new:"جديد", contacted:"اتكلمنا", shipped:"اتبعت"};
+
+  document.getElementById("demoNote").style.display = Store.isLive() ? "none" : "block";
+  document.getElementById("demoBanner").style.display = Store.isLive() ? "none" : "block";
+
+  /* ---------- auth ---------- */
+  function applyAuth(user) {
+    var inApp = !!user;
+    document.getElementById("loginView").style.display = inApp ? "none" : "block";
+    document.getElementById("appView").style.display = inApp ? "block" : "none";
+    document.getElementById("logoutBtn").style.display = inApp ? "inline-flex" : "none";
+    document.getElementById("whoami").textContent = inApp && user.email ? user.email : "";
+    if (inApp) loadAll();
+  }
+  Store.onAuth(applyAuth);
+
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("loginBtn");
+    var err = document.getElementById("loginErr");
+    err.textContent = "";
+    btn.disabled = true; btn.textContent = "بيدخل…";
+    Store.signIn(document.getElementById("email").value.trim(), document.getElementById("pass").value)
+      .then(function () { btn.disabled = false; btn.textContent = "دخول"; applyAuth(Store.currentUser()); })
+      .catch(function (e) {
+        btn.disabled = false; btn.textContent = "دخول";
+        err.textContent = (e && e.code === "auth/wrong-password") || (e && e.code === "auth/invalid-credential") ? "الإيميل أو الباسورد غلط." : "مش قادر أدخل. جرب تاني.";
+      });
+  });
+
+  document.getElementById("logoutBtn").onclick = function () { Store.signOut().then(function(){location.reload()}); };
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.onclick = function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
+      t.classList.add("on");
+      document.getElementById("panel-" + t.dataset.panel).classList.add("on");
+    };
+  });
+
+  /* ---------- orders ---------- */
+  function renderOrders(list) {
+    var el = document.getElementById("ordersList");
+    var fresh = list.filter(function (o) { return o.status === "new"; }).length;
+    document.getElementById("newCount").textContent = fresh ? "(" + fresh + ")" : "";
+    if (!list.length) { el.innerHTML = '<div class="empty">مفيش طلبات لسه.</div>'; return; }
+    el.innerHTML = list.map(function (o) {
+      return '<div class="item"><div class="grow">' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+        '<h4 style="margin:0">' + esc(o.code || "") + ' — ' + esc(o.productName || "طلب") + '</h4>' +
+        '<span class="pill ' + (o.status || "new") + '">' + (STATUS[o.status] || "جديد") + '</span></div>' +
+        '<div class="meta">' + esc(o.name || "") + ' · ' + esc(o.phone || "") + '
+        (o.governorate ? ' · ' + esc(o.governorate) : "") + (o.quantity ? ' · الكمية ' + esc(o.quantity) : "") + '</div>' +
+        '<div class="meta">' + esc(o.address || "") + '</div>' +
+        (o.notes ? '<div class="meta">ملاحظات: ' + esc(o.notes) + '</div>' : "") +
+        '<div class="meta" style="opacity:.7">' + dt(o.createdAt) + '</div>' +
+        '<div class="order-line">' +
+        (o.status !== "contacted" ? '<button class="btn btn-sm btn-ghost" data-status="contacted" data-id="' + o.id + '">اتكلمنا</button>' : "") +
+        (o.status !== "shipped" ? '<button class="btn btn-sm" data-status="shipped" data-id="' + o.id + '">اتبعت</button>' : "") +
+        '</div></div></div>';
+    }).join("");
+    el.querySelectorAll("[data-status]").forEach(function (b) {
+      b.onclick = function () {
+        b.disabled = true;
+        Store.setOrderStatus(b.dataset.id, b.dataset.status).then(function () { toast("اتحدث"); loadOrders(); });
+      };
+    });
+  }
+  function loadOrders() { Store.listOrders().then(renderOrders); }
+
+  /* ---------- products ---------- */
+  var editing = null, editImages = [];
+
+  function renderProducts(list) {
+    var el = document.getElementById("productsList");
+    if (!list.length) { el.innerHTML = '<div class="empty">مفيش منتجات. اضغطي «+ منتج جديد».</div>'; return; }
+    el.innerHTML = list.map(function (p) {
+      var img = (p.images && p.images[0]) || "assets/img/hero.svg";
+      return '<div class="item"><img src="' + esc(img) + '" alt="">' +
+        '<div class="grow"><h4>' + esc(p.name || "") + (p.demo ? ' <span class="pill">تجريبي</span>' : "") + (p.active === false ? ' <span class="pill">مخفي</span>' : "") + '</h4>' +
+        '<div class="meta">' + esc((p.desc || "").slice(0, 120)) + '</div>' +
+        '<div class="order-line"><button class="btn btn-sm btn-ghost" data-edit="' + p.id + '">تعديل</button>' +
+        '<a class="btn btn-sm btn-ghost" href="product.html?id=' + encodeURIComponent(p.id) + '" target="_blank">معاينة</a></div></div></div>';
+    }).join("");
+    el.querySelectorAll("[data-edit]").forEach(function (b) {
+      b.onclick = function () { openEditor(list.filter(function (p) { return p.id === b.dataset.edit; })[0]); };
+    });
+  }
+
+  function renderThumbs() {
+    var el = document.getElementById("thumbs");
+    el.innerHTML = editImages.map(function (src, i) {
+      return '<div class="thumb"><img src="' + esc(src) + '" alt=""><button type="button" data-i="' + i + '">×</button></div>';
+    }).join("");
+    el.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () { editImages.splice(+b.dataset.i, 1); renderThumbs(); };
+    });
+  }
+
+  function openEditor(p) {
+    editing = p || null;
+    editImages = p && p.images ? p.images.slice() : [];
+    document.getElementById("editor").style.display = "block";
+    document.getElementById("editorTitle").textContent = p ? "تعديل منتج" : "منتج جديد";
+    document.getElementById("pName").value = p ? p.name || "" : "";
+    document.getElementById("pDesc").value = p ? p.desc || "" : "";
+    document.getElementById("pActive").checked = p ? p.active !== false : true;
+    document.getElementById("deleteProductBtn").style.display = p ? "inline-flex" : "none";
+    renderThumbs();
+    document.getElementById("editor").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  document.getElementById("newProductBtn").onclick = function () { openEditor(null); };
+  document.getElementById("cancelProductBtn").onclick = function () { document.getElementById("editor").style.display = "none"; };
+
+  document.getElementById("pFiles").addEventListener("change", function (e) {
+    var files = Array.prototype.slice.call(e.target.files || []);
+    if (!files.length) return;
+    toast("بترفع الصور…");
+    Promise.all(files.map(function (f) { return Store.uploadImage(f); })).then(function (urls) {
+      editImages = editImages.concat(urls);
+      renderThumbs();
+      toast("الصور اتضافت");
+      e.target.value = "";
+    }).catch(function () { toast("فشل رفع صورة. جربي تاني."); });
+  });
+
+  document.getElementById("saveProductBtn").onclick = function () {
+    var name = document.getElementById("pName").value.trim();
+    if (name.length < 2) { toast("اكتبي اسم المنتج."); return; }
+    var data = {
+      name: name,
+      desc: document.getElementById("pDesc").value.trim(),
+      images: editImages,
+      active: document.getElementById("pActive").checked
+    };
+    if (editing) { data.id = editing.id; data.order = editing.order || 0; }
+    Store.saveProduct(data).then(function () {
+      toast("اتحفظ");
+      document.getElementById("editor").style.display = "none";
+      loadProducts();
+    }).catch(function () { toast("مش قادر أحفظ. جربي تاني."); });
+  };
+
+  document.getElementById("deleteProductBtn").onclick = function () {
+    if (!editing) return;
+    if (!confirm("تمسحي المنتج؟ الخطوة دي مش بترجع.")) return;
+    Store.deleteProduct(editing.id).then(function () {
+      toast("اتمسح");
+      document.getElementById("editor").style.display = "none";
+      loadProducts();
+    });
+  };
+
+  function loadProducts() { Store.getAllProducts().then(renderProducts); }
+
+  /* ---------- settings ---------- */
+  function loadSettings() {
+    Store.getSettings().then(function (s) {
+      document.getElementById("sBrand").value = s.brandName || "";
+      document.getElementById("sSub").value = s.brandSub || "";
+      document.getElementById("sTag").value = s.tagline || "";
+      document.getElementById("sHero").value = s.heroText || "";
+      document.getElementById("sStory").value = s.story || "";
+      document.getElementById("sWa").value = s.whatsapp || "";
+      document.getElementById("sWaUser").value = s.whatsappUser || "";
+      document.getElementById("sVf").value = s.vodafone || "";
+      document.getElementById("sIp").value = s.instapay || "";
+      document.getElementById("sIpName").value = s.instapayName || "";
+    });
+  }
+
+  document.getElementById("settingsForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var s = {
+      brandName: document.getElementById("sBrand").value.trim(),
+      brandSub: document.getElementById("sSub").value.trim(),
+      tagline: document.getElementById("sTag").value.trim(),
+      heroText: document.getElementById("sHero").value.trim(),
+      story: document.getElementById("sStory").value.trim(),
+      whatsapp: document.getElementById("sWa").value.trim(),
+      whatsappUser: (document.getElementById("sWaUser").value || "").trim().replace(/^@/, ""),
+      vodafone: document.getElementById("sVf").value.trim(),
+      instapay: document.getElementById("sIp").value.trim(),
+      instapayName: document.getElementById("sIpName").value.trim()
+    };
+    Store.saveSettings(s).then(function () {
+      document.getElementById("savedNote").textContent = "اتحفظ ✓";
+      setTimeout(function () { document.getElementById("savedNote").textContent = ""; }, 2500);
+    }).catch(function () { toast("مش قادر أحفظ."); });
+  });
+
+  function loadAll() { loadOrders(); loadProducts(); loadSettings(); }
+})();
+</script>
+</body>
+</html>

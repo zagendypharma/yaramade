@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <pattern id="w" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="46" height="46" fill="#E9DCC8"/>
+      <path d="M0 23 Q11 6 23 23 T46 23" fill="none" stroke="#B99B7B" stroke-opacity="0.22" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#w)"/>
+  <circle cx="400" cy="430" r="190" fill="#FFFDF9" fill-opacity="0.55"/>
+  <circle cx="400" cy="430" r="190" fill="none" stroke="#B99B7B" stroke-opacity="0.35" stroke-width="3"/>
+  <g font-family="Tajawal, Segoe UI, sans-serif" text-anchor="middle">
+    <text x="400" y="405" font-size="34" fill="#2C2621" fill-opacity="0.55">صورة مؤقتة</text>
+    <text x="400" y="470" font-size="46" font-weight="700" fill="#2C2621" fill-opacity="0.75">شنطة كتف</text>
+    <text x="400" y="880" font-size="26" fill="#2C2621" fill-opacity="0.45">تتبدل بصورة المنتج الحقيقية</text>
+  </g>
+</svg>

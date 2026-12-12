@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تم إرسال الطلب — صنع بحب</title>
+<meta name="description" content="وصلنا طلبك. هنتواصل معاك لتأكيد التفاصيل والسعر على واتساب.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://yaramade.web.app/thanks.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="صنع بحب — كروشيه دكتورة يارا">
+<meta property="og:title" content="تم إرسال الطلب — صنع بحب — كروشيه دكتورة يارا">
+<meta property="og:description" content="وصلنا طلبك. هنتواصل معاك لتأكيد التفاصيل والسعر على واتساب.">
+<meta property="og:image" content="https://yaramade.web.app/assets/img/og.png">
+<meta property="og:url" content="https://yaramade.web.app/thanks.html">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تم إرسال الطلب — صنع بحب — كروشيه دكتورة يارا">
+<meta name="twitter:description" content="وصلنا طلبك. هنتواصل معاك لتأكيد التفاصيل والسعر على واتساب.">
+<meta name="twitter:image" content="https://yaramade.web.app/assets/img/og.png">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/img/hero.svg">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.2"/><path d="M4.6 8.5c5 2 10.5 3 14.8 1.2M3.9 13.2c5.2-1.6 10.8-.6 15 2.4M7.2 19.2C9 13.5 12.3 8.4 17 5.2"/></svg>
+      </span>
+      <span>
+        <span class="brand-name" data-brand>صنع بحب</span>
+        <span class="brand-sub" data-brandsub>كروشيه دكتورة يارا</span>
+      </span>
+    </a>
+    <div class="header-cta">
+      <a class="btn btn-sm btn-ghost" href="index.html">الرئيسية</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="thanks">
+    <div class="tick">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12.5l5 5L20 6.5"/></svg>
+    </div>
+    <h1 style="font-size:clamp(1.5rem,5vw,2rem)">وصلنا طلبك</h1>
+    <p class="muted">شكرًا ليكي. الطلب بقى عندنا، وهنكلمك على التليفون أو واتساب نأكد التفاصيل.</p>
+    <div class="code" id="code">—</div>
+
+    <div class="item" id="sumCard" style="text-align:right;display:none;margin-top:8px">
+      <img id="sumImg" src="assets/img/hero.svg" alt="">
+      <div class="grow">
+        <h4 id="sumName">…</h4>
+        <div class="meta" id="sumMeta"></div>
+      </div>
+    </div>
+
+    <div class="pdp-note" style="text-align:right;margin-top:18px">
+      <strong>طريقة الدفع</strong>
+      <div id="payInfo" class="small muted">هنتفق على السعر وطريقة الدفع على واتساب.</div>
+    </div>
+
+    <a class="btn btn-wa btn-block" id="waBtn" href="#" aria-disabled="true" style="margin-top:6px">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg>
+      كلّمي البراند على واتساب
+    </a>
+    <p class="small muted" style="margin-top:16px"><a href="index.html#products" style="color:var(--clay)">شوفي باقي المنتجات</a></p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div><strong data-brand>صنع بحب</strong> — <span data-brandsub>كروشيه دكتورة يارا</span></div>
+    <div class="small">السعر عند التواصل على واتساب · <a href="https://www.tiktok.com/@madewitheloveph" target="_blank" rel="noopener">تيك توك: @madewitheloveph</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/config.js"></script>
+<script src="assets/store.js"></script>
+<script>
+(function () {
+  function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2600);}
+  function waLink(s, text){var n=String((s&&s.whatsapp)||"").replace(/[^\d]/g,"");var u;if(n){if(n.indexOf("0")===0)n="20"+n.slice(1);u="https://wa.me/"+n;}else if(s&&s.whatsappUser){u="https://wa.me/"+encodeURIComponent(String(s.whatsappUser).replace(/^@/,""));}else{return null;}if(text)u+="?text="+encodeURIComponent(text);return u;}
+
+  var order = null;
+  try { order = JSON.parse(sessionStorage.getItem("yara_last_order") || "null"); } catch (e) {}
+  var code = new URLSearchParams(location.search).get("code") || (order && order.code) || "";
+  document.getElementById("code").textContent = code || "—";
+
+  if (order) {
+    document.getElementById("sumCard").style.display = "flex";
+    document.getElementById("sumName").textContent = order.productName || "طلب";
+    var bits = [];
+    if (order.quantity) bits.push("الكمية: " + order.quantity);
+    if (order.name) bits.push(order.name);
+    if (order.governorate) bits.push(order.governorate);
+    document.getElementById("sumMeta").textContent = bits.join(" · ");
+  }
+
+  Store.getSettings().then(function (s) {
+    document.querySelectorAll("[data-brand]").forEach(function(e){if(s.brandName)e.textContent=s.brandName});
+    document.querySelectorAll("[data-brandsub]").forEach(function(e){if(s.brandSub)e.textContent=s.brandSub});
+
+    var lines = [];
+    if (s.vodafone) lines.push("فودافون كاش: <strong>" + s.vodafone.replace(/[<>]/g,"") + "</strong>");
+    if (s.instapay) lines.push("إنستاباي: <strong>" + s.instapay.replace(/[<>]/g,"") + "</strong>" + (s.instapayName ? " (" + s.instapayName.replace(/[<>]/g,"") + ")" : ""));
+    if (lines.length) {
+      document.getElementById("payInfo").innerHTML = lines.join("<br>") + "<br>ابعتلي صورة التحويل على واتساب بعد الدفع.";
+    }
+
+    var b = document.getElementById("waBtn");
+    if (waLink(s)) {
+      b.href = waLink(s, "مرحبا، بعت طلب من الموقع" + (code ? " — رقم الطلب " + code : "") + (order && order.productName ? " — " + order.productName : ""));
+      b.removeAttribute("aria-disabled");
+    } else {
+      b.setAttribute("aria-disabled", "true");
+      b.addEventListener("click", function (e) { e.preventDefault(); toast("رقم الواتساب لسه ما اتضافش."); });
+    }
+  });
+})();
+</script>
+</body>
+</html>
