@@ -50,7 +50,7 @@
     رجوع للمنتج
   </a>
   <h1 style="font-size:clamp(1.5rem,5vw,2rem);margin-top:6px">بيانات الطلب</h1>
-  <p class="muted small">الطلب بيوصل للأدمن على طول. بنتواصل معاك على التليفون أو واتساب لتأكيد المقاس والسعر ومدة التنفيذ.</p>
+  <p class="muted small">الطلب بيوصلنا على طول، وبنتواصل معاك على التليفون أو واتساب نأكد المقاس والسعر ومدة التنفيذ.</p>
 
   <div class="item" id="summary" style="margin-bottom:18px;display:none">
     <img id="sumImg" src="assets/img/hero.svg" alt="">
@@ -64,14 +64,14 @@
     <div class="field" id="f-name">
       <label for="name">الاسم بالكامل</label>
       <input type="text" id="name" autocomplete="name" placeholder="اسمك زي ما تحب ننادي بيه">
-      <div class="err">اكتب الاسم (٣ حروف على الأقل).</div>
+      <div class="err">اكتبي اسمك (٣ حروف على الأقل).</div>
     </div>
 
     <div class="row2">
       <div class="field" id="f-phone">
         <label for="phone">رقم الموبايل <span class="hint">(واتساب لو متاح)</span></label>
         <input type="tel" id="phone" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
-        <div class="err">رقم موبايل مصري مكوّن من ١١ رقم.</div>
+        <div class="err">رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ ٠١.</div>
       </div>
       <div class="field" id="f-gov">
         <label for="gov">المحافظة</label>
@@ -83,7 +83,7 @@
     <div class="field" id="f-addr">
       <label for="addr">العنوان بالتفصيل</label>
       <textarea id="addr" autocomplete="street-address" placeholder="المدينة أو القرية، الشارع، رقم العمارة، علامة مميزة"></textarea>
-      <div class="err">اكتب العنوان بالتفصيل (١٠ حروف على الأقل).</div>
+      <div class="err">اكتبي العنوان بالتفصيل شوية (١٠ حروف على الأقل).</div>
     </div>
 
     <div class="row2">
@@ -158,7 +158,7 @@
     if (!/^01[0125][0-9]{8}$/.test(phone)) { bad("f-phone", true); ok = false; } else bad("f-phone", false);
     if (!governorate) { bad("f-gov", true); ok = false; } else bad("f-gov", false);
     if (address.length < 10) { bad("f-addr", true); ok = false; } else bad("f-addr", false);
-    if (!ok) { toast("راجعي البيانات الناقصة."); return; }
+    if (!ok) { toast("لسه فيه بيانات ناقصة."); return; }
 
     var btn = document.getElementById("submitBtn");
     btn.disabled = true; btn.textContent = "بتبعت…";
@@ -174,7 +174,7 @@
     }).catch(function (err) {
       console.error(err);
       btn.disabled = false; btn.textContent = "ابعتي الطلب";
-      toast("حصلت مشكلة في إرسال الطلب، جربي تاني.");
+      toast("مش عارفين نبعت الطلب دلوقتي. جربي تاني بعد شوية.");
     });
   });
 })();

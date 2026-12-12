@@ -37,7 +37,7 @@
   <!-- login -->
   <section id="loginView" style="max-width:420px;margin:40px auto">
     <h1 style="font-size:1.6rem;text-align:center">دخول الأدمن</h1>
-    <p class="muted small" style="text-align:center">الصفحة دي للبراند بس. مفيش تسجيل حسابات جديدة من هنا.</p>
+    <p class="muted small" style="text-align:center">الصفحة دي لصاحبة البراند بس.</p>
     <form class="form-card" id="loginForm">
       <div class="field">
         <label for="email">الإيميل</label>
@@ -261,7 +261,7 @@
 
   function renderProducts(list) {
     var el = document.getElementById("productsList");
-    if (!list.length) { el.innerHTML = '<div class="empty">مفيش منتجات. اضغطي «+ منتج جديد».</div>'; return; }
+    if (!list.length) { el.innerHTML = '<div class="empty">مفيش منتجات. اضغطي «+ منتج جديد» ونضيف أول واحدة.</div>'; return; }
     el.innerHTML = list.map(function (p) {
       var img = (p.images && p.images[0]) || "assets/img/hero.svg";
       return '<div class="item"><img src="' + esc(img) + '" alt="">' +
