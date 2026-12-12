@@ -47,7 +47,11 @@
   function ready() {
     if (readyPromise) return readyPromise;
     if (!LIVE) {
-      if (!localStorage.getItem("yara_products")) lsSet("yara_products", DEMO_PRODUCTS);
+      var SEED_V = "4";
+      if (!localStorage.getItem("yara_products") || localStorage.getItem("yara_seed_v") !== SEED_V) {
+        lsSet("yara_products", DEMO_PRODUCTS);
+        lsSet("yara_seed_v", SEED_V);
+      }
       if (!localStorage.getItem("yara_settings")) lsSet("yara_settings", DEFAULT_SETTINGS);
       readyPromise = Promise.resolve();
       return readyPromise;
