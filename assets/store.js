@@ -27,6 +27,7 @@
     { id: "p6", name: "شنطة كتف نبيتي", desc: "شنطة كتف بلون نبيتي، بتفصيلة على الوش وحزام كتف طويل.", images: ["assets/img/p6.jpg"], order: 6, active: true },
     { id: "p7", name: "شنطة دائرية", desc: "شنطة كتف دائرية بلون نبيتي غامق، بحزام كتف طويل.", images: ["assets/img/p7.jpg"], order: 7, active: true },
     { id: "p8", name: "شنطة كتف أخضر زيتي", desc: "شنطة كتف بلون أخضر زيتي، بحزام كتف وإكسسوار معدني.", images: ["assets/img/p8.jpg"], order: 8, active: true },
+    { id: "p9", name: "شنطة كتف بألوان", desc: "شنطة كتف كروشيه بألوان أحمر وأصفر وكحلي، بحزام كتف طويل.", images: ["assets/img/p9.jpg"], order: 9, active: true },
   ];
 
   function lsGet(k, d) {
