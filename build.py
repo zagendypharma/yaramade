@@ -144,7 +144,7 @@ def main():
     open(idx_path, "w", encoding="utf-8").write(s)
 
     # sitemap
-    urls = [SITE, SITE + "story.html"] + [SITE + "p/%s.html" % esc(p["id"]) for p in products]
+    urls = [SITE, SITE + "gallery.html", SITE + "story.html"] + [SITE + "p/%s.html" % esc(p["id"]) for p in products]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
         sm.append("  <url><loc>%s</loc></url>" % u)
