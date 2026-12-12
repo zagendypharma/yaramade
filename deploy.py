@@ -4,6 +4,7 @@
 Usage: python3 deploy.py <ACCESS_TOKEN> [siteId]
 Reads the token from argv[1] (never printed).
 """
+import gzip
 import hashlib
 import json
 import os
@@ -27,6 +28,8 @@ SKIP_DIRS = {".git", "node_modules"}
 
 
 def call(url, method="GET", body=None, raw=None, ctype="application/json"):
+    if url.startswith("projects/"):
+        url = API + "/" + url
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
     req = urllib.request.Request(url, data=data, method=method)
     req.add_header("Authorization", "Bearer " + TOKEN)
@@ -76,16 +79,11 @@ def main():
     files = collect()
     print("files:", len(files))
 
-    hashes = {rel: hashlib.sha256(data).hexdigest() for rel, data in files.items()}
+    packed = {rel: gzip.compress(data, mtime=0) for rel, data in files.items()}
+    hashes = {rel: hashlib.sha256(packed[rel]).hexdigest() for rel in files}
     config = {
         "cleanUrls": True,
         "trailingSlashBehavior": "ADD",
-        "headers": [
-            {"glob": "**/*.@(jpg|jpeg|png|svg|webp|woff2)", "headers": [{"key": "Cache-Control", "value": "max-age=604800"}]},
-        ],
-        "redirects": [
-            {"source": "/admin", "destination": "/admin.html", "type": 301},
-        ],
     }
     _, version = call(API + "/projects/%s/sites/%s/versions" % (PROJECT, SITE), "POST", {"config": config})
     vname = version["name"]
@@ -99,7 +97,7 @@ def main():
     by_hash = {h: rel for rel, h in hashes.items()}
     for h in required:
         rel = by_hash[h]
-        call("%s/%s" % (upload_url, h), "POST", raw=files[rel], ctype="application/octet-stream")
+        call("%s/%s" % (upload_url, h), "POST", raw=packed[rel], ctype="application/octet-stream")
     print("uploaded")
 
     call(vname + "?updateMask=status", "PATCH", {"status": "FINALIZED"})
