@@ -151,9 +151,9 @@
   <div class="av-track" id="avTrack"></div>
   <a class="av-prod" id="avProd" href="#"></a>
   <div class="av-bar">
-    <button class="av-nav" id="avNext" aria-label="الصورة السابقة">&#8250;</button>
+    <button class="av-nav" id="avPrev" aria-label="الصورة السابقة">&#8250;</button>
     <span class="av-count" id="avCount"></span>
-    <button class="av-nav" id="avPrev" aria-label="الصورة التالية">&#8249;</button>
+    <button class="av-nav" id="avNext" aria-label="الصورة التالية">&#8249;</button>
     <button class="av-auto" id="avAuto" aria-pressed="false">تشغيل تلقائي</button>
   </div>
 </div>
@@ -229,7 +229,7 @@
       else go(1);
     }, 2800);
     autoBtn.setAttribute('aria-pressed', 'true');
-    autoBtn.textContent = 'إيقاف التشغيل';
+    autoBtn.textContent = 'إيقاف';
   }
   function stopAuto() {
     if (timer) { clearInterval(timer); timer = null; }
@@ -242,8 +242,8 @@
     if (b) open(parseInt(b.getAttribute('data-a'), 10));
   });
   document.getElementById('avClose').addEventListener('click', close);
-  document.getElementById('avPrev').addEventListener('click', function () { stopAuto(); go(1); });
-  document.getElementById('avNext').addEventListener('click', function () { stopAuto(); go(-1); });
+  document.getElementById('avPrev').addEventListener('click', function () { stopAuto(); go(-1); });
+  document.getElementById('avNext').addEventListener('click', function () { stopAuto(); go(1); });
   autoBtn.addEventListener('click', function () {
     if (autoBtn.getAttribute('aria-pressed') === 'true') stopAuto(); else startAuto();
   });
