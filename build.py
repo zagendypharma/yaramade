@@ -5,7 +5,7 @@ import os
 import html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://zagendypharma.github.io/yaramade/"
+SITE = "https://yaramade.web.app/"
 
 HEAD = """<!doctype html>
 <html lang="ar" dir="rtl">
