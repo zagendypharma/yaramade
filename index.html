@@ -184,8 +184,6 @@
   Store.getSettings().then(function (s) {
     document.querySelectorAll("[data-brand]").forEach(function (e) { if (s.brandName) e.textContent = s.brandName; });
     document.querySelectorAll("[data-brandsub]").forEach(function (e) { if (s.brandSub) e.textContent = s.brandSub; });
-    if (s.tagline) document.querySelector("[data-tagline]").textContent = s.tagline;
-    if (s.heroText) document.querySelector("[data-herotext]").textContent = s.heroText;
 
     var top = document.getElementById("waTop");
     if (waLink(s)) {
