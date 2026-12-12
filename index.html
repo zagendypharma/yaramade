@@ -194,6 +194,21 @@
     }
   });
 
+  // لو فيه منتجات في قاعدة البيانات، اعرضها بدل الكروت الثابتة (الثابتة تفضل احتياطي لو الجافاسكريبت مقفول)
+  Store.getProducts().then(function (list) {
+    if (!list || !list.length) return;
+    var grid = document.getElementById("grid");
+    if (!grid) return;
+    grid.innerHTML = list.map(function (p) {
+      var img = (p.images && p.images[0]) || "assets/img/p1.jpg";
+      return '<a class="card" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+        '<div class="card-img"><img src="' + img + '" alt="' + (p.name || "").replace(/"/g, "") + '" loading="lazy"></div>' +
+        '<div class="card-body"><h3>' + (p.name || "") + '</h3>' +
+        '<p class="desc">' + (p.desc || "") + '</p>' +
+        '<span class="price-note">السعر عند التواصل على واتساب</span></div></a>';
+    }).join("");
+  });
+
 })();
 </script>
 </body>
