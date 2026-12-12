@@ -65,7 +65,7 @@ HEAD = """<!doctype html>
 
   <div class="pdp">
     <div class="gallery">
-      <div class="gallery-track">{imgs}</div>
+      <div class="gallery-static">{imgs}</div>
     </div>
 
     <div class="pdp-info">
@@ -93,7 +93,7 @@ HEAD = """<!doctype html>
 <footer class="footer">
   <div class="wrap">
     <div><strong>صنع بحب</strong> — كروشيه دكتورة يارا</div>
-    <div class="small"><a href="https://www.tiktok.com/@madewitheloveph" target="_blank" rel="noopener">تيك توك: @madewitheloveph</a></div>
+    <div class="small"><a href="https://www.tiktok.com/@madewitheloveph" target="_blank" rel="noopener">تيك توك: <span dir="ltr">@madewitheloveph</span></a></div>
   </div>
 </footer>
 </body>

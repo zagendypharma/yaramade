@@ -206,3 +206,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid #E5C4B6;border-color:v
 
 .story-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pink-soft);font-size:.92rem;color:var(--ink)}
 .story-link:hover{border-color:var(--clay);color:var(--clay)}
+
+/* static product pages: simple stacked gallery */
+.gallery-static img{width:100%;height:auto;border-radius:var(--radius);margin-bottom:10px;background:#EFE6D8}
+.gallery-static img:last-child{margin-bottom:0}
