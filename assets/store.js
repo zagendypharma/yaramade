@@ -19,12 +19,14 @@
   };
 
   var DEMO_PRODUCTS = [
-    { id: "p1", name: "شنطة كتف كروشيه", desc: "خيط قطن طبيعي، تقفيلة يدوية، وحجم مناسب للخروج اليومي. بتتعمل على مهلة أسبوع.", images: ["assets/img/p1-a.svg", "assets/img/p1-b.svg"], order: 1, active: true, demo: true },
-    { id: "p2", name: "كلاتش يد", desc: "قطعة صغيرة بس مشغولة بالتفصيل، مناسبة للمناسبات وللخروج الخفيف.", images: ["assets/img/p2-a.svg"], order: 2, active: true, demo: true },
-    { id: "p3", name: "مفرش مكرميه", desc: "مكرميه بالخيط القطن، بيتعمل بالمقاس اللي تحتاجه.", images: ["assets/img/p3-a.svg"], order: 3, active: true, demo: true },
-    { id: "p4", name: "شنطة أطفال", desc: "مقاس صغير وألوان هادية، وخيط ناعم مناسب للأطفال.", images: ["assets/img/p4-a.svg"], order: 4, active: true, demo: true },
-    { id: "p5", name: "شال كروشيه", desc: "شال خفيف بغزل ناعم، بيتعمل بلون من اختيارك.", images: ["assets/img/p5-a.svg"], order: 5, active: true, demo: true },
-    { id: "p6", name: "ميدالية مفاتيح مكرميه", desc: "قطعة صغيرة بتتعمل كهدية، وبتتقفل بحلقة معدنية.", images: ["assets/img/p6-a.svg"], order: 6, active: true, demo: true }
+    { id: "p1", name: "شنطة كتف بحلقات خشب", desc: "شنطة كتف كروشيه بلون بيج، بحلقات خشب ومقبض مريح، بمقاس كبير.", images: ["assets/img/p1.jpg"], order: 1, active: true },
+    { id: "p2", name: "شنطة صغيرة بحزام", desc: "شنطة صغيرة بلون كريمي، بحزام كتف رفيع وتقفيلة أمامية.", images: ["assets/img/p2.jpg"], order: 2, active: true },
+    { id: "p3", name: "شنطة أطفال بشكل قطة", desc: "شنطة صغيرة للأطفال بلون سماوي، بتفاصيل وش قطة وأذنين.", images: ["assets/img/p3.jpg"], order: 3, active: true },
+    { id: "p4", name: "شنطة كتف بتفاصيل ورود", desc: "شنطة كتف بلون بيج، بتفاصيل ورود زرقاء على الجنب.", images: ["assets/img/p4.jpg"], order: 4, active: true },
+    { id: "p5", name: "شنطة كتف بلون طبيعي", desc: "شنطة كتف كروشيه بلون بيج طبيعي، بإكسسوار صغير على الوش.", images: ["assets/img/p5.jpg"], order: 5, active: true },
+    { id: "p6", name: "شنطة كتف نبيتي", desc: "شنطة كتف بلون نبيتي، بتفصيلة على الوش وحزام كتف طويل.", images: ["assets/img/p6.jpg"], order: 6, active: true },
+    { id: "p7", name: "شنطة دائرية", desc: "شنطة كتف دائرية بلون نبيتي غامق، بحزام كتف طويل.", images: ["assets/img/p7.jpg"], order: 7, active: true },
+    { id: "p8", name: "شنطة كتف أخضر زيتي", desc: "شنطة كتف بلون أخضر زيتي، بحزام كتف وإكسسوار معدني.", images: ["assets/img/p8.jpg"], order: 8, active: true },
   ];
 
   function lsGet(k, d) {
