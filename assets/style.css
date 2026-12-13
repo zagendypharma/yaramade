@@ -265,3 +265,123 @@ body.lb-open{overflow:hidden}
 .av-prod{display:none;margin:0 14px 12px;text-align:center;background:#F6EDE8;color:#3A2A26;border-radius:999px;padding:11px;font-size:.9rem;font-weight:600}
 .av-prod.on{display:block}
 body.av-open{overflow:hidden}
+
+/* ============ حركة الصفحة وقسم الريلز (ديسمبر ٢٠٢٦) ============ */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* خط Cairo للنصوص */
+body,.btn,.nav,.section-head p,.card .desc,.footer{font-family:"Cairo","Tajawal","Segoe UI",system-ui,sans-serif}
+.brand-name{font-family:"Aref Ruqaa","Cairo",serif}
+
+.scroll-bar{
+  position:fixed;inset-inline:0;top:0;height:3px;z-index:60;
+  background:linear-gradient(90deg,var(--clay),var(--gold));
+  transform:scaleX(0);transform-origin:right center;pointer-events:none;
+}
+.header.is-stuck{box-shadow:0 6px 24px rgba(44,38,33,.07)}
+
+/* ظهور على السكرول */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,.7,.3,1),transform .7s cubic-bezier(.22,.7,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+.hero-art img{transition:transform .6s cubic-bezier(.22,.7,.3,1);will-change:transform}
+.hero-art::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(44,38,33,0) 55%,rgba(44,38,33,.18));
+}
+.hero-badge{
+  position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;
+  background:rgba(252,248,243,.94);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:.82rem;color:var(--clay-dark);font-weight:700;
+  box-shadow:0 8px 20px rgba(44,38,33,.12);backdrop-filter:blur(6px);
+}
+
+/* شريط كلمات متحرك */
+.marquee{
+  overflow:hidden;border-block:1px solid var(--line);
+  background:linear-gradient(90deg,var(--pink-soft),#FBF3E0,var(--pink-soft));
+  padding:12px 0;margin:8px 0 0;
+}
+.marquee-track{display:flex;gap:38px;width:max-content;animation:marq 26s linear infinite}
+.marquee span{
+  font-size:.92rem;color:var(--clay-dark);font-weight:700;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:38px;transform:translateX(var(--mx,0))
+}
+.marquee span::after{content:"✳";color:var(--gold);font-size:.8rem}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* كروت المنتجات: حركة أنعم */
+.card{transition:transform .28s cubic-bezier(.22,.7,.3,1),box-shadow .28s ease,border-color .28s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(44,38,33,.12);border-color:#E4D3C7}
+.card-img img{transition:transform .7s cubic-bezier(.22,.7,.3,1)}
+.card:hover .card-img img{transform:scale(1.07)}
+
+/* ---------- قسم الريلز ---------- */
+.reels-section{background:linear-gradient(180deg,var(--cream),#F7EFE6)}
+.reels-wrap{position:relative}
+.reels{
+  display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 2px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.reels::-webkit-scrollbar{display:none}
+@media(min-width:1000px){
+  .reels{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;gap:20px}
+}
+.reel-card{
+  flex:0 0 78%;max-width:300px;scroll-snap-align:center;
+  border:0;padding:0;background:transparent;text-align:start;cursor:pointer;
+  font-family:inherit;color:inherit;
+}
+@media(min-width:620px){.reel-card{flex-basis:46%}}
+@media(min-width:1000px){.reel-card{flex-basis:auto;max-width:none;cursor:default}}
+.reel-frame{
+  position:relative;display:block;aspect-ratio:9/16;border-radius:20px;overflow:hidden;
+  background:#2A211E;box-shadow:0 14px 34px rgba(44,38,33,.14);
+  transition:transform .3s cubic-bezier(.22,.7,.3,1),box-shadow .3s ease;
+}
+.reel-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel-frame img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.7,.3,1)}
+.reel-card:hover .reel-frame{transform:translateY(-4px);box-shadow:0 22px 46px rgba(44,38,33,.2)}
+.reel-card:hover .reel-frame img{transform:scale(1.05)}
+.reel-play{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(28,20,18,0),rgba(28,20,18,.22));
+  transition:background .3s ease;
+}
+.reel-play i{
+  width:62px;height:62px;border-radius:50%;background:rgba(252,248,243,.94);
+  display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.24);
+  transition:transform .3s cubic-bezier(.22,.7,.3,1);
+}
+.reel-play svg{width:24px;height:24px;fill:var(--clay);margin-inline-start:3px}
+.reel-card:hover .reel-play i{transform:scale(1.08)}
+.reel-card.is-playing .reel-play{display:none}
+.reel-tag{
+  position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+  background:rgba(252,248,243,.94);color:var(--clay-dark);
+  font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(199,154,91,.5);
+}
+.reel-meta{display:block;padding:12px 4px 0}
+.reel-meta strong{display:block;font-size:1rem;margin-bottom:2px}
+.reel-meta span{display:block;font-size:.84rem;color:var(--ink-soft);line-height:1.7}
+.reel-open{
+  display:inline-block;margin-top:8px;font-size:.8rem;color:var(--clay);
+  border-bottom:1px dashed rgba(169,80,60,.5);padding-bottom:1px;
+}
+.reel-nav{display:none;gap:8px}
+@media(min-width:620px) and (max-width:999px){.reel-nav{display:flex}}
+.reel-nav button{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  color:var(--ink);cursor:pointer;font-size:18px;line-height:1;box-shadow:0 4px 12px rgba(44,38,33,.07);
+}
+.reel-nav button:hover{border-color:var(--clay);color:var(--clay)}
+.reels-note{margin:14px 0 0;font-size:.86rem;color:var(--ink-soft)}
+.reel-fallback{position:absolute;inset:0;display:grid;place-content:end center;justify-items:center;gap:4px;padding-bottom:24%;background:linear-gradient(160deg,#3A2A26,#6B4A3C 55%,#A9503C);color:#FCF8F3;text-align:center;padding:18px}
+.reel-fallback b{font-family:"Aref Ruqaa","Cairo",serif;font-size:1.7rem;line-height:1.6;color:#FCF8F3;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.reel-fallback i{font-style:normal;font-size:.8rem;color:rgba(252,248,243,.85)}
+.reel-frame>img{position:relative;z-index:1}
+.reel-tag,.reel-play{z-index:2}
