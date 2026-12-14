@@ -154,7 +154,7 @@ HEAD = """<!doctype html>
   <div class="wrap">
     <div>
       <strong>صنع بحب</strong> — كروشيه دكتورة يارا
-      <div class="small">السعر عند التواصل على واتساب (@doctor_jimmy1) · الدفع: فودافون كاش أو إنستاباي</div>
+      <div class="small">السعر عند التواصل على واتساب · الدفع: فودافون كاش أو إنستاباي</div>
       <div class="footer-social">
         <a href="{fb_group}" target="_blank" rel="noopener">جروب فيسبوك</a>
         <a href="{fb_profile}" target="_blank" rel="noopener">بروفايل يارا</a>
