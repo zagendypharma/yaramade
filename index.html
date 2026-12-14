@@ -22,9 +22,10 @@
 <meta name="theme-color" content="#FBF7F0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=6">
 <link rel="icon" href="assets/img/hero.svg">
+<script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,6 +55,7 @@
     </a>
     <nav class="nav">
       <a href="#products">المنتجات</a>
+      <a href="#reels">الريلز</a>
       <a href="gallery.html">المعرض</a>
       <a href="story.html">الحكاية</a>
       <a href="#order">إزاي تطلبي</a>
@@ -79,14 +81,22 @@
           <a class="btn btn-ghost" href="#products">شوفي الشغل</a>
         </div>
       </div>
-      <div class="hero-art">
+      <div class="hero-art reveal" data-delay="120">
         <img src="assets/img/p1.jpg" alt="شنطة كتف كروشيه من صنع بحب">
+        <span class="hero-badge">شغل إيد واحدة · قطعة واحدة من كل موديل</span>
       </div>
     </div>
   </section>
 
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>صنع بحب</span><span>كروشيه هاند ميد</span><span>مكرمية وديكور</span><span>غرزة غرزة بإيد يارا</span><span>من ٢٠١٥</span>
+      <span>صنع بحب</span><span>كروشيه هاند ميد</span><span>مكرمية وديكور</span><span>غرزة غرزة بإيد يارا</span><span>من ٢٠١٥</span>
+    </div>
+  </div>
+
   <section class="section" id="story">
-    <div class="wrap" style="max-width:820px">
+    <div class="wrap reveal" style="max-width:820px">
       <span class="eyebrow">الحكاية</span>
       <h2 style="font-size:clamp(1.4rem,4.2vw,2rem)">بدأت بخيط سنة ٢٠١٥</h2>
       <div class="story-teaser">
@@ -99,7 +109,7 @@
 
   <section class="section" id="products">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
           <h2>المنتجات</h2>
           <p>كل قطعة بتتعمل لوحدها، فالتفاصيل بتختلف شوية من قطعة للتانية.</p>
@@ -149,7 +159,7 @@
 
   <section class="section" id="gallery">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div>
           <span class="eyebrow">المعرض</span>
           <h2>من الشغل اللي اتعمل</h2>
@@ -170,8 +180,79 @@
     </div>
   </section>
 
+  <section class="section reels-section" id="reels">
+    <div class="wrap reels-wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">ريلز</span>
+          <h2>شوفي الشغل بيتحرك</h2>
+          <p>أربع ريلز قصيرة من شغل يارا: الشنط، المكرمية، وحكاية البراند.</p>
+        </div>
+        <div class="reel-nav">
+          <button type="button" data-reel-nav="prev" aria-label="الريل اللي قبله">›</button>
+          <button type="button" data-reel-nav="next" aria-label="الريل اللي بعده">‹</button>
+        </div>
+      </div>
+      <div class="reels" data-reels-track>
+        <article class="reel-card reveal" data-reel="1miXXzOBVeQYJRxB-xYj7OQuEwEiMYXGW" data-delay="0" tabindex="0" aria-label="تشغيل ريل شنط كروشيه">
+          <span class="reel-frame">
+            <span class="reel-fallback" aria-hidden="true"><b>صنع بحب</b><i>ريل ١ · شنط كروشيه</i></span>
+            <img src="https://lh3.googleusercontent.com/d/1miXXzOBVeQYJRxB-xYj7OQuEwEiMYXGW=w900" onerror="this.remove()" alt="ريل شنط كروشيه من صنع بحب" loading="lazy" decoding="async">
+            <span class="reel-tag">ريل ١</span>
+            <span class="reel-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span>
+          </span>
+          <span class="reel-meta">
+            <strong>شنط كروشيه</strong>
+            <span>هاند ميد غرزة غرزة — اختاري لونك وخلي ستايلك مختلف.</span>
+            <a class="reel-open" href="https://drive.google.com/file/d/1miXXzOBVeQYJRxB-xYj7OQuEwEiMYXGW/view" target="_blank" rel="noopener">افتحيه في درايف</a>
+          </span>
+        </article>
+        <article class="reel-card reveal" data-reel="1sfMO7T42f1cY0E6Ctt639kR-qdJOxpJ1" data-delay="80" tabindex="0" aria-label="تشغيل ريل مكرمية وديكور">
+          <span class="reel-frame">
+            <span class="reel-fallback" aria-hidden="true"><b>صنع بحب</b><i>ريل ٢ · مكرمية وديكور</i></span>
+            <img src="https://lh3.googleusercontent.com/d/1sfMO7T42f1cY0E6Ctt639kR-qdJOxpJ1=w900" onerror="this.remove()" alt="ريل مكرمية وديكور حائط من صنع بحب" loading="lazy" decoding="async">
+            <span class="reel-tag">ريل ٢</span>
+            <span class="reel-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span>
+          </span>
+          <span class="reel-meta">
+            <strong>مكرمية وديكور</strong>
+            <span>عقدة بعقدة — حيطة فاضية بقت لوحة فنية.</span>
+            <a class="reel-open" href="https://drive.google.com/file/d/1sfMO7T42f1cY0E6Ctt639kR-qdJOxpJ1/view" target="_blank" rel="noopener">افتحيه في درايف</a>
+          </span>
+        </article>
+        <article class="reel-card reveal" data-reel="1QGt4CoPd-HD_jKsa8LyYIvecYb7xe9sG" data-delay="160" tabindex="0" aria-label="تشغيل ريل حكاية البراند">
+          <span class="reel-frame">
+            <span class="reel-fallback" aria-hidden="true"><b>صنع بحب</b><i>ريل ٣ · حكاية البراند</i></span>
+            <img src="https://lh3.googleusercontent.com/d/1QGt4CoPd-HD_jKsa8LyYIvecYb7xe9sG=w900" onerror="this.remove()" alt="ريل حكاية صنع بحب" loading="lazy" decoding="async">
+            <span class="reel-tag">ريل ٣</span>
+            <span class="reel-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span>
+          </span>
+          <span class="reel-meta">
+            <strong>حكاية البراند</strong>
+            <span>من ٢٠١٥… وخيط واحد غيّر كل حاجة.</span>
+            <a class="reel-open" href="https://drive.google.com/file/d/1QGt4CoPd-HD_jKsa8LyYIvecYb7xe9sG/view" target="_blank" rel="noopener">افتحيه في درايف</a>
+          </span>
+        </article>
+        <article class="reel-card reveal" data-reel="15AcAS4lExdOTWmdDczgf9yMwo2vm7APo" data-delay="240" tabindex="0" aria-label="تشغيل الريل الأصلي ليارا">
+          <span class="reel-frame">
+            <span class="reel-fallback" aria-hidden="true"><b>صنع بحب</b><i>الريل الأصلي</i></span>
+            <img src="https://lh3.googleusercontent.com/d/15AcAS4lExdOTWmdDczgf9yMwo2vm7APo=w900" onerror="this.remove()" alt="ريل أصلي من صفحة يارا" loading="lazy" decoding="async">
+            <span class="reel-tag">الريل الأصلي</span>
+            <span class="reel-play" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></i></span>
+          </span>
+          <span class="reel-meta">
+            <strong>من صفحة يارا</strong>
+            <span>تفاصيل الشغل قريبة — زي ما اتصورت أول مرة.</span>
+            <a class="reel-open" href="https://drive.google.com/file/d/15AcAS4lExdOTWmdDczgf9yMwo2vm7APo/view" target="_blank" rel="noopener">افتحيه في درايف</a>
+          </span>
+        </article>
+      </div>
+      <p class="reels-note">الفيديوهات متضمنة من درايف — دوسي على أي ريل عشان يتشغل. للطلب والاستفسار راسلونا على الصفحة.</p>
+    </div>
+  </section>
+
   <section class="section" id="order" style="background:var(--pink-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap" style="max-width:820px">
+    <div class="wrap reveal" style="max-width:820px">
       <h2 style="font-size:clamp(1.4rem,4.2vw,2rem)">إزاي تطلبي</h2>
       <div class="grid" style="grid-template-columns:1fr;gap:14px">
         <div class="item"><div class="grow"><h4>١. اختاري المنتج</h4><div class="meta">افتحي صفحة المنتج وشوفي الصور والوصف.</div></div></div>
@@ -196,6 +277,7 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/store.js"></script>
+<script src="assets/motion.js" defer></script>
 <script>
 (function () {
   function toast(msg) {
