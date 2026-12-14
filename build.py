@@ -154,7 +154,7 @@ HEAD = """<!doctype html>
   <div class="wrap">
     <div>
       <strong>صنع بحب</strong> — كروشيه دكتورة يارا
-      <div class="small">السعر عند التواصل على واتساب · الدفع: فودافون كاش أو إنستاباي</div>
+      <div class="small">السعر عند التواصل على واتساب (@doctor_jimmy1) · الدفع: فودافون كاش أو إنستاباي</div>
       <div class="footer-social">
         <a href="{fb_group}" target="_blank" rel="noopener">جروب فيسبوك</a>
         <a href="{fb_profile}" target="_blank" rel="noopener">بروفايل يارا</a>
@@ -202,7 +202,7 @@ def main():
             '<a class="card" href="p/%s.html" data-cat="%s">'
             '<div class="card-img"><img src="%s" alt="%s" loading="lazy"></div>'
             '<div class="card-body"><h3>%s</h3><p class="desc">%s</p>%s'
-            '<span class="price-note">السعر عند التواصل على واتساب</span></div></a>'
+            '<span class="price-note">السعر عند التواصل على واتساب</span><span class="card-cta">اطلبي القطعة</span></div></a>'
             % (esc(p["id"]), esc(p.get("cat") or "bags"), esc(first), esc(p["name"]),
                esc(p["name"]), esc(excerpt(p.get("desc"))), more)
         )
