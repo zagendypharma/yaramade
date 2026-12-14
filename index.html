@@ -91,10 +91,45 @@
         "@type": "Answer",
         "text": "السعر عند التواصل على واتساب، وبيتحدد حسب المقاس والخيط اللي تختاريه."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "مدة التنفيذ قد إيه؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "مدة التنفيذ بتتحدد حسب القطعة والشغل المطلوب، وبنأكدها معاك على واتساب قبل ما نبدأ. المدة الرسمية هتتكتب هنا أول ما تتثبت مع دكتورة يارا."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "الدفع إزاي؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "الدفع فودافون كاش أو إنستاباي، وبنتفق على طريقة الدفع النهائية معاك في الرسائل قبل التنفيذ."
+      }
     }
   ]
 }
 </script>
+<style>
+/* إضافات دروس محمود كمال: دعوة طلب من أول شاشة، زر طلب على الكارت، ودعوة آخر كل قسم */
+.hero-order-note{margin:12px 0 0;font-size:.87rem;color:var(--ink-soft)}
+.hero-contact{margin:6px 0 0;font-size:.9rem;color:var(--ink-soft)}
+.hero-contact strong{color:var(--clay)}
+.hero-story-link{display:inline-block;margin-top:8px;font-size:.9rem;color:var(--clay);border-bottom:1px solid rgba(169,80,60,.32);padding-bottom:2px}
+.hero-story-link:hover{color:var(--clay-dark)}
+.card-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;padding:10px 16px;border-radius:999px;background:var(--clay);color:#fff;font-size:.86rem;font-weight:700;transition:background .2s ease,transform .12s ease}
+.card:hover .card-cta{background:var(--clay-dark)}
+.card:active .card-cta{transform:translateY(1px)}
+.section-cta{margin-top:26px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.section-cta p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.section-cta p strong{color:var(--ink)}
+.section-cta-actions{display:flex;gap:8px;flex-wrap:wrap}
+.order-contact{margin:16px 0 0;font-size:.92rem;color:var(--ink-soft)}
+.order-contact strong{color:var(--ink)}
+@keyframes heroPan{from{transform:scale(1)}to{transform:scale(1.06) translateY(-1.5%)}}
+@media (prefers-reduced-motion: no-preference){.hero-art img{animation:heroPan 20s ease-in-out infinite alternate}}
+</style>
 </head>
 <body>
 
@@ -140,9 +175,12 @@
         <h1 data-tagline>كل قطعة بتتعمل بإيديا، وبحب.</h1>
         <p data-herotext>شنط كروشيه ومكرميه، كل واحدة بتتعمل لوحدها على مهلة، وبخيط بنختاره مع بعض.</p>
         <div class="hero-actions">
-          <a class="btn" href="story.html">اقري الحكاية</a>
+          <a class="btn btn-wa" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
           <a class="btn btn-ghost" href="#products">شوفي الشغل</a>
         </div>
+        <p class="hero-order-note">السعر عند التواصل على واتساب · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <p class="hero-contact">واتساب الطلب: <strong>@doctor_jimmy1</strong></p>
+        <a class="hero-story-link" href="story.html">حكايتي بدأت بخيط سنة ٢٠١٥ · اقريها كاملة</a>
       </div>
       <div class="hero-art reveal" data-delay="120">
         <img src="assets/img/p1.jpg" alt="شنطة كتف كروشيه من صنع بحب">
@@ -167,6 +205,13 @@
         <p>لحد في ٢٠١٨ قرأت كتاب إسمه اكتشف شغفك ووقتها قررت اني عاوزه اشتغل شنط كروشيه وعملت اول شنطه بجد والحمد لله عجبت عمتي واخدتها ووريتها لبابا وفاتحته في الموضوع اني عاوزه اعمل شنط كروشيه وابيعها بصراحه كنت خايفه من ردت فعله لكن الحمد لله لما شاف شغلي عجبه</p>
       </div>
       <a class="btn btn-ghost" href="story.html">اقري الحكاية كاملة</a>
+      <div class="section-cta reveal">
+        <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <div class="section-cta-actions">
+          <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -205,6 +250,13 @@
       <!--PRODUCTS_END-->
       </div>
       <p class="chips-empty" id="prodEmpty" hidden>مفيش قطع في القسم ده لسه — دوسي على «الكل» وشوفي الشغل كله.</p>
+      <div class="section-cta reveal">
+        <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <div class="section-cta-actions">
+          <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -227,6 +279,13 @@
         <a class="g-item" href="gallery.html" aria-label="شنطة صغيرة بحزام"><img src="assets/img/gallery/g062.jpg" alt="شنطة صغيرة بحزام" loading="lazy" decoding="async"></a>
         <a class="g-item" href="gallery.html" aria-label="شنطة كتف بتفاصيل ورود"><img src="assets/img/gallery/g091.jpg" alt="شنطة كتف بتفاصيل ورود" loading="lazy" decoding="async"></a>
         <a class="g-item" href="gallery.html" aria-label="شال كروشيه كريمي"><img src="assets/img/gallery/g023.jpg" alt="شال كروشيه كريمي" loading="lazy" decoding="async"></a>
+      </div>
+      <div class="section-cta reveal">
+        <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <div class="section-cta-actions">
+          <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
       </div>
     </div>
   </section>
@@ -299,6 +358,13 @@
         </article>
       </div>
       <p class="reels-note">الفيديوهات متضمنة من درايف — دوسي على أي ريل عشان يتشغل. للطلب والاستفسار راسلونا على الصفحة.</p>
+      <div class="section-cta reveal">
+        <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <div class="section-cta-actions">
+          <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -439,6 +505,13 @@
       </article>
       </div>
       <p class="caro-hint">السلايدات دي نفسها تنفع بوستات للصفحة — جاهزة للنشر بكلمة الدكتور.</p>
+      <div class="section-cta reveal">
+        <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <div class="section-cta-actions">
+          <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -474,12 +547,27 @@
           <summary>السعر إزاي بيتحدد؟</summary>
           <div class="faq-a"><p>السعر عند التواصل على واتساب، وبيتحدد حسب المقاس والخيط اللي تختاريه.</p></div>
         </details>
+        <details>
+          <summary>مدة التنفيذ قد إيه؟</summary>
+          <div class="faq-a"><p>مدة التنفيذ بتتحدد حسب القطعة والشغل المطلوب، وبنأكدها معاك على واتساب قبل ما نبدأ. المدة الرسمية هتتكتب هنا أول ما تتثبت مع دكتورة يارا.</p></div>
+        </details>
+        <details>
+          <summary>الدفع إزاي؟</summary>
+          <div class="faq-a"><p>الدفع فودافون كاش أو إنستاباي، وبنتفق على طريقة الدفع النهائية معاك في الرسائل قبل التنفيذ.</p></div>
+        </details>
       </div>
       <div class="share-row" style="justify-content:center;margin-top:22px">
         <span class="share-label">عجبك الموقع؟ شيريه:</span>
         <button class="share-btn" type="button" data-share>شيري الرابط</button>
         <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyaramade.web.app%2F" target="_blank" rel="noopener">فيسبوك</a>
         <a class="share-btn" href="https://wa.me/?text=https%3A%2F%2Fyaramade.web.app%2F" target="_blank" rel="noopener">واتساب</a>
+      </div>
+      <div class="section-cta reveal">
+        <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
+        <div class="section-cta-actions">
+          <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+          <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
       </div>
     </div>
   </section>
@@ -492,6 +580,7 @@
         <div class="item"><div class="grow"><h4>٢. ابعتي الطلب</h4><div class="meta">اسمك وتليفونك وعنوانك والكمية، والطلب يوصلنا على طول.</div></div></div>
         <div class="item"><div class="grow"><h4>٣. السعر عند التواصل على واتساب</h4><div class="meta">بنتفق على السعر والمدة وطريقة الدفع، فودافون كاش أو إنستاباي.</div></div></div>
       </div>
+      <p class="order-contact">واتساب الطلب: <strong>@doctor_jimmy1</strong> · السعر عند التواصل على واتساب.</p>
     </div>
   </section>
 </main>
@@ -500,7 +589,7 @@
   <div class="wrap">
     <div>
       <strong data-brand>صنع بحب</strong> — <span data-brandsub>كروشيه دكتورة يارا</span>
-      <div class="small">السعر عند التواصل على واتساب · الدفع: فودافون كاش أو إنستاباي</div>
+      <div class="small">السعر عند التواصل على واتساب (@doctor_jimmy1) · الدفع: فودافون كاش أو إنستاباي</div>
       <div class="footer-social">
         <a href="https://www.facebook.com/groups/854862898308268/" target="_blank" rel="noopener">جروب فيسبوك</a>
         <a href="https://www.facebook.com/sn.bhb.651326/" target="_blank" rel="noopener">بروفايل يارا</a>
@@ -570,7 +659,7 @@
         '<div class="card-img"><img src="' + img + '" alt="' + (p.name || "").replace(/"/g, "") + '" loading="lazy"></div>' +
         '<div class="card-body"><h3>' + (p.name || "") + '</h3>' +
         '<p class="desc">' + short + '</p>' + more +
-        '<span class="price-note">السعر عند التواصل على واتساب</span></div></a>';
+        '<span class="price-note">السعر عند التواصل على واتساب</span><span class="card-cta">اطلبي القطعة</span></div></a>';
     }).join("");
     if (prodChips) prodChips.refresh();
   });
