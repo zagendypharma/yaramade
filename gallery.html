@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" href="assets/img/hero.svg">
 </head>
 <body>
@@ -32,14 +32,22 @@
         <span class="brand-sub" data-brandsub>كروشيه دكتورة يارا</span>
       </span>
     </a>
-    <nav class="nav">
+        <nav class="nav">
       <a href="index.html#products">المنتجات</a>
+      <a href="index.html#learn">تعلّمي</a>
       <a href="gallery.html">المعرض</a>
       <a href="story.html">الحكاية</a>
+      <a href="index.html#faq">أسئلة شائعة</a>
       <a href="index.html#order">إزاي تطلبي</a>
     </nav>
-    <div class="header-cta">
-      <a class="btn btn-sm btn-wa" id="waTop" href="#" aria-disabled="true">
+        <div class="header-cta">
+      <a class="hdr-social" href="https://www.facebook.com/groups/854862898308268/" target="_blank" rel="noopener" aria-label="جروب فيسبوك">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H7.5v3h2.8v8h3.2Z"/></svg>
+      </a>
+      <a class="hdr-social" href="https://www.tiktok.com/@madewitheloveph_yfk" target="_blank" rel="noopener" aria-label="تيك توك">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-2.9v11.4a2.4 2.4 0 1 1-2-2.4V9.1a5.3 5.3 0 1 0 4.9 5.3V8.7a5.4 5.4 0 0 0 3.4 1.1V6.9a3.4 3.4 0 0 1-3.4-3.4V3Z"/></svg>
+      </a>
+      <a class="btn btn-sm btn-wa" id="waTop" data-wa-link href="#" aria-disabled="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg>
         واتساب
       </a>
@@ -51,14 +59,22 @@
   <section class="g-hero">
     <div class="wrap">
       <span class="eyebrow">المعرض</span>
-      <h1>كل موديل في ألبوم</h1>
-      <p>76 موديل و146 صورة من شغل يارا. دوسي على أي ألبوم، وبعدين اسحبي بإيدك على الصور عشان تشوفي الموديل من كل زاوية.</p>
+      <h1>معرض شنط الكروشيه والمكرمية</h1>
+      <p>76 موديل و146 صورة من شغل يارا: شنط كروشيه، مكرمية ديكور، شيلان وقطع تانية. دوسي على أي ألبوم، وبعدين اسحبي بإيدك على الصور عشان تشوفي الموديل من كل زاوية.</p>
       <span class="g-count">76 موديل · 146 صورة</span>
     </div>
   </section>
 
   <section class="section" style="padding-top:8px">
     <div class="wrap">
+      <div class="chips" id="albChips" role="group" aria-label="فلترة بالكاتيجوري">
+        <button class="chip on" type="button" data-cat="all" aria-pressed="true">الكل <span class="chip-n">0</span></button>
+        <button class="chip" type="button" data-cat="bags" aria-pressed="false">شنط كروشيه <span class="chip-n">0</span></button>
+        <button class="chip" type="button" data-cat="macrame" aria-pressed="false">مكرمية وديكور <span class="chip-n">0</span></button>
+        <button class="chip" type="button" data-cat="kids" aria-pressed="false">أطفال <span class="chip-n">0</span></button>
+        <button class="chip" type="button" data-cat="shawls" aria-pressed="false">شيلان <span class="chip-n">0</span></button>
+        <button class="chip" type="button" data-cat="other" aria-pressed="false">قطع تانية <span class="chip-n">0</span></button>
+      </div>
       <div class="alb-grid" id="albGrid">
 <button class="alb-card" type="button" data-a="0" aria-label="شنطة ظهر بفبريكة جلد"><span class="alb-img"><img src="assets/img/gallery/g045.jpg" alt="شنطة ظهر بفبريكة جلد" loading="lazy" decoding="async"></span><span class="alb-count">8 صور</span><span class="alb-name">شنطة ظهر بفبريكة جلد</span></button>
 <button class="alb-card" type="button" data-a="1" aria-label="شنطة ظهر بجيوب سودة"><span class="alb-img"><img src="assets/img/gallery/g104.jpg" alt="شنطة ظهر بجيوب سودة" loading="lazy" decoding="async"></span><span class="alb-count">5 صور</span><span class="alb-name">شنطة ظهر بجيوب سودة</span></button>
@@ -137,6 +153,7 @@
 <button class="alb-card" type="button" data-a="74" aria-label="شنطة كروشيه بحروف"><span class="alb-img"><img src="assets/img/gallery/g024.jpg" alt="شنطة كروشيه بحروف" loading="lazy" decoding="async"></span><span class="alb-name">شنطة كروشيه بحروف</span></button>
 <button class="alb-card" type="button" data-a="75" aria-label="صور متنوعة"><span class="alb-img"><img src="assets/img/gallery/g080.jpg" alt="صور متنوعة" loading="lazy" decoding="async"></span><span class="alb-count">3 صور</span><span class="alb-name">صور متنوعة</span></button>
       </div>
+      <p class="chips-empty" id="albEmpty" hidden>مفيش ألبومات في القسم ده لسه — دوسي على «الكل».</p>
       <div class="g-more">
         <a class="btn" href="index.html#products">شوفي المنتجات واطلبي</a>
       </div>
@@ -163,12 +180,26 @@
   <div class="wrap">
     <div>
       <strong data-brand>صنع بحب</strong> — <span data-brandsub>كروشيه دكتورة يارا</span>
-      <div class="small">السعر عند التواصل على واتساب.</div>
+      <div class="small">السعر عند التواصل على واتساب · الدفع: فودافون كاش أو إنستاباي</div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/groups/854862898308268/" target="_blank" rel="noopener">جروب فيسبوك</a>
+        <a href="https://www.facebook.com/sn.bhb.651326/" target="_blank" rel="noopener">بروفايل يارا</a>
+        <a href="https://www.tiktok.com/@madewitheloveph_yfk" target="_blank" rel="noopener">تيك توك</a>
+      </div>
     </div>
-    <div class="small"><a href="story.html">الحكاية</a> · <a href="gallery.html">المعرض</a> · الدفع: فودافون كاش أو إنستاباي · <a href="https://www.tiktok.com/@madewitheloveph" target="_blank" rel="noopener">تيك توك: <span dir="ltr">@madewitheloveph</span></a></div>
+    <div class="small footer-links">
+      <a href="index.html#products">المنتجات</a> · <a href="gallery.html">المعرض</a> · <a href="story.html">الحكاية</a> · <a href="index.html#faq">أسئلة شائعة</a>
+      <div style="margin-top:10px">
+        <button class="share-btn" type="button" data-share>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.6 13.4 15.4 17M15.4 7 8.6 10.6"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg>
+          شيري الصفحة
+        </button>
+      </div>
+    </div>
   </div>
 </footer>
 
+<script src="assets/ux.js"></script>
 <script src="assets/config.js"></script>
 <script src="assets/store.js"></script>
 <script>
@@ -182,6 +213,8 @@
   var prodEl = document.getElementById('avProd');
   var autoBtn = document.getElementById('avAuto');
   var cur = -1, timer = null;
+  if (window.YB) YB.initChips({ barSel: "#albChips", itemSel: "#albGrid .alb-card", labelSel: ".alb-name", emptyId: "albEmpty" });
+  if (window.YB) YB.initShare();
 
   function update() {
     var n = ALBUMS[cur].images.length;
@@ -277,10 +310,16 @@
       document.querySelectorAll('[data-brand]').forEach(function (e) { if (s.brandName) e.textContent = s.brandName; });
       document.querySelectorAll('[data-brandsub]').forEach(function (e) { if (s.brandSub) e.textContent = s.brandSub; });
       var top = document.getElementById('waTop');
-      if (waLink(s)) { top.href = waLink(s, 'مرحبا، شفت المعرض وعايزة أستفسر'); top.removeAttribute('aria-disabled'); }
+      if (waLink(s)) { top.href = waLink(s, 'مرحبا، شفت المعرض وعايزة أستفسر'); top.removeAttribute('aria-disabled'); YB.setWa(waLink(s, 'مرحبا، شفت المعرض وعايزة أستفسر')); }
     });
   }
 })();
 </script>
+<div class="order-bar">
+  <a class="btn btn-wa" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
+  <a class="btn btn-ghost" href="index.html#products">شوفي المنتجات</a>
+</div>
+
+<div class="toast" id="toast"></div>
 </body>
 </html>
