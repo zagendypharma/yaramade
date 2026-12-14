@@ -3,9 +3,50 @@
 import json
 import os
 import html
+import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://yaramade.web.app/"
+WA = "https://wa.me/201029595563"
+FB_GROUP = "https://www.facebook.com/groups/854862898308268/"
+FB_PROFILE = "https://www.facebook.com/sn.bhb.651326/"
+TIKTOK = "https://www.tiktok.com/@madewitheloveph_yfk"
+
+
+def clean_text(t):
+    """يشيل الهاشتاجات وسطور تعليمات النشر وعلامات التنصيص، ويسيب كلام يارا زي ما هو."""
+    if not t:
+        return ""
+    s = str(t)
+    s = re.sub(r"^.*هاشتاقات مقترحة.*$", " ", s, flags=re.I | re.M)
+    s = re.sub(r"(^|\s)#[^\s#]+", " ", s)
+    s = re.sub(r"^[\s\"'«»“”]+", "", s)
+    s = re.sub(r"[\s\"'«»“”]+$", "", s)
+    s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r"\n{3,}", "\n\n", s)
+    s = re.sub(r"[ \t]+\n", "\n", s)
+    return s.strip()
+
+
+def split_caption(t):
+    raw = str(t or "")
+    tags = []
+    for g in re.findall(r"#[^\s#]+", raw):
+        if g not in tags:
+            tags.append(g)
+    return clean_text(raw), tags
+
+
+def excerpt(t, n=110):
+    s = re.sub(r"\s+", " ", clean_text(t))
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    sp = cut.rfind(" ")
+    if sp > n * 0.6:
+        cut = cut[:sp]
+    return re.sub(r"[،,.;:!؟]+$", "", cut) + "…"
+
 
 HEAD = """<!doctype html>
 <html lang="ar" dir="rtl">
@@ -30,7 +71,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style.css?v=7">
 <link rel="icon" href="../assets/img/logo.png">
 </head>
 <body>
@@ -48,11 +89,19 @@ HEAD = """<!doctype html>
     </a>
     <nav class="nav">
       <a href="../index.html#products">المنتجات</a>
+      <a href="../gallery.html">المعرض</a>
       <a href="../story.html">الحكاية</a>
+      <a href="../index.html#faq">أسئلة شائعة</a>
       <a href="../index.html#order">إزاي تطلبي</a>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-sm btn-wa" id="waTop" href="https://wa.me/201029595563" target="_blank" rel="noopener">واتساب</a>
+      <a class="hdr-social" href="{fb_group}" target="_blank" rel="noopener" aria-label="جروب فيسبوك">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H7.5v3h2.8v8h3.2Z"/></svg>
+      </a>
+      <a class="hdr-social" href="{tiktok}" target="_blank" rel="noopener" aria-label="تيك توك">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3h-2.9v11.4a2.4 2.4 0 1 1-2-2.4V9.1a5.3 5.3 0 1 0 4.9 5.3V8.7a5.4 5.4 0 0 0 3.4 1.1V6.9a3.4 3.4 0 0 1-3.4-3.4V3Z"/></svg>
+      </a>
+      <a class="btn btn-sm btn-wa" id="waTop" data-wa-link href="{wa}" target="_blank" rel="noopener">واتساب</a>
     </div>
   </div>
 </header>
@@ -70,7 +119,8 @@ HEAD = """<!doctype html>
 
     <div class="pdp-info">
       <h1>{name}</h1>
-      <p class="pdp-desc">{desc}</p>
+      <p class="pdp-desc">{caption}</p>
+      {tags}
 
       <div class="pdp-note">
         <strong>السعر عند التواصل على واتساب.</strong>
@@ -79,7 +129,17 @@ HEAD = """<!doctype html>
 
       <div class="pdp-actions">
         <a class="btn" href="../checkout.html?id={id}">اطلبي المنتج</a>
-        <a class="btn btn-wa" href="https://wa.me/201029595563" target="_blank" rel="noopener">اسألي على واتساب</a>
+        <a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">اسألي على واتساب</a>
+      </div>
+
+      <div class="share-row">
+        <span class="share-label">شيري القطعة:</span>
+        <button class="share-btn" type="button" data-share data-share-url="{url}" data-share-title="{name} — صنع بحب">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.6 13.4 15.4 17M15.4 7 8.6 10.6"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg>
+          شيري
+        </button>
+        <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u={enc_url}" target="_blank" rel="noopener">فيسبوك</a>
+        <a class="share-btn" href="https://wa.me/?text={enc_url}" target="_blank" rel="noopener">واتساب</a>
       </div>
 
       <a class="story-link" href="../story.html">
@@ -92,10 +152,29 @@ HEAD = """<!doctype html>
 
 <footer class="footer">
   <div class="wrap">
-    <div><strong>صنع بحب</strong> — كروشيه دكتورة يارا</div>
-    <div class="small"><a href="https://www.tiktok.com/@madewitheloveph" target="_blank" rel="noopener">تيك توك: <span dir="ltr">@madewitheloveph</span></a></div>
+    <div>
+      <strong>صنع بحب</strong> — كروشيه دكتورة يارا
+      <div class="small">السعر عند التواصل على واتساب · الدفع: فودافون كاش أو إنستاباي</div>
+      <div class="footer-social">
+        <a href="{fb_group}" target="_blank" rel="noopener">جروب فيسبوك</a>
+        <a href="{fb_profile}" target="_blank" rel="noopener">بروفايل يارا</a>
+        <a href="{tiktok}" target="_blank" rel="noopener">تيك توك</a>
+      </div>
+    </div>
+    <div class="small footer-links">
+      <a href="../index.html#products">المنتجات</a> · <a href="../gallery.html">المعرض</a> · <a href="../story.html">الحكاية</a> · <a href="../index.html#faq">أسئلة شائعة</a>
+    </div>
   </div>
 </footer>
+
+<div class="order-bar">
+  <a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">اطلبي على واتساب</a>
+  <a class="btn btn-ghost" href="../index.html#products">شوفي المنتجات</a>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../assets/ux.js"></script>
+<script>YB.initShare();</script>
 </body>
 </html>
 """
@@ -115,21 +194,33 @@ def main():
     for p in products:
         imgs = p.get("images") or []
         first = imgs[0] if imgs else "assets/img/p1.jpg"
+        body, tags = split_caption(p.get("desc"))
+        more = ""
+        if len(re.sub(r"\s+", " ", body)) > 110:
+            more = '<span class="more-link">اقري أكتر</span>'
         cards.append(
-            '<a class="card" href="p/%s.html">'
+            '<a class="card" href="p/%s.html" data-cat="%s">'
             '<div class="card-img"><img src="%s" alt="%s" loading="lazy"></div>'
-            '<div class="card-body"><h3>%s</h3><p class="desc">%s</p>'
+            '<div class="card-body"><h3>%s</h3><p class="desc">%s</p>%s'
             '<span class="price-note">السعر عند التواصل على واتساب</span></div></a>'
-            % (esc(p["id"]), esc(first), esc(p["name"]), esc(p["name"]), esc(p["desc"]))
+            % (esc(p["id"]), esc(p.get("cat") or "bags"), esc(first), esc(p["name"]),
+               esc(p["name"]), esc(excerpt(p.get("desc"))), more)
         )
 
         page = HEAD.format(
             title="%s — صنع بحب — كروشيه دكتورة يارا" % esc(p["name"]),
-            desc=esc(p["desc"])[:155],
+            desc=esc(re.sub(r"\s+", " ", body))[:155],
             url=SITE + "p/%s.html" % esc(p["id"]),
+            enc_url=esc(SITE + "p/%s.html" % p["id"]),
             img=SITE + esc(first),
             name=esc(p["name"]),
             id=esc(p["id"]),
+            caption=esc(body),
+            tags=('<div class="caption-tags">%s</div>' % esc(" ".join(tags))) if tags else "",
+            wa=WA,
+            fb_group=FB_GROUP,
+            fb_profile=FB_PROFILE,
+            tiktok=TIKTOK,
             imgs="".join('<img src="../%s" alt="%s">' % (esc(i), esc(p["name"])) for i in imgs),
         )
         open(os.path.join(ROOT, "p", p["id"] + ".html"), "w", encoding="utf-8").write(page)
