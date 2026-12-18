@@ -146,7 +146,9 @@
 .cat-card-body h3{margin:0 0 5px;font-size:1.06rem}
 .cat-card-body p{margin:0;font-size:.87rem;color:var(--ink-soft);line-height:1.75}
 .cat-count{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--clay-dark);background:var(--pink);border-radius:999px;padding:5px 12px}
-.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:24px}
+.trust-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+@media (min-width:620px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.trust-grid{grid-template-columns:repeat(3,1fr)}}
 .trust-item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 19px}
 .trust-item h4{margin:0 0 6px;font-size:.98rem}
 .trust-item p{margin:0;font-size:.87rem;color:var(--ink-soft);line-height:1.8}
@@ -785,9 +787,16 @@
       var k = el.getAttribute("data-cat") || "other";
       counts[k] = (counts[k] || 0) + 1;
     });
+    function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+    function catLabel(n) {
+      if (!n) return "لسه بنضيف قطع هنا";
+      if (n === 1) return "موديل واحد";
+      if (n === 2) return "موديلين";
+      if (n <= 10) return arNum(n) + " موديلات";
+      return arNum(n) + " موديل";
+    }
     document.querySelectorAll("[data-count-cat]").forEach(function (el) {
-      var n = counts[el.getAttribute("data-count-cat")] || 0;
-      el.textContent = n ? (n + " موديل") : "لسه بنضيف قطع هنا";
+      el.textContent = catLabel(counts[el.getAttribute("data-count-cat")] || 0);
     });
   }
   document.querySelectorAll("[data-jump-cat]").forEach(function (a) {
