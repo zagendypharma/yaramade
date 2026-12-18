@@ -94,6 +94,14 @@
     },
     {
       "@type": "Question",
+      "name": "ليه سعر الهاند ميد مش تمن الخيط بس؟",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "لأن وراها وقت تنفيذ قطعة قطعة، غرزة بغرزة وعقدة بعقدة، وخامة مختارة بعناية بتفرق في الشكل والتحمل، زي خيط المكرمية الفرنساوي في شنطنا. وكمان التفاصيل بتتراجع وهي بتتعمل، وتقدري تطلبي اللون والشكل اللي يناسبك بدل قطعة جاهزة من على الرف."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "مدة التنفيذ قد إيه؟",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -129,6 +137,23 @@
 .order-contact strong{color:var(--ink)}
 @keyframes heroPan{from{transform:scale(1)}to{transform:scale(1.06) translateY(-1.5%)}}
 @media (prefers-reduced-motion: no-preference){.hero-art img{animation:heroPan 20s ease-in-out infinite alternate}}
+/* دروس محمود كمال: كاتيجوري قبل المنتج، الثقة قبل الطلب، هوك قصير للريلز */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.cat-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--paper);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(122,98,94,.14);border-color:rgba(169,80,60,.35)}
+.cat-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.cat-card-body{padding:15px 17px 17px}
+.cat-card-body h3{margin:0 0 5px;font-size:1.06rem}
+.cat-card-body p{margin:0;font-size:.87rem;color:var(--ink-soft);line-height:1.75}
+.cat-count{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--clay-dark);background:var(--pink);border-radius:999px;padding:5px 12px}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:24px}
+.trust-item{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 19px}
+.trust-item h4{margin:0 0 6px;font-size:.98rem}
+.trust-item p{margin:0;font-size:.87rem;color:var(--ink-soft);line-height:1.8}
+.reel-hook{display:block;font-weight:800;font-size:1rem;margin:2px 0 6px;color:var(--ink)}
+.reels-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.reels-tags span{font-size:.82rem;color:var(--clay-dark);background:var(--pink);border-radius:999px;padding:5px 12px}
+.reels-tags .reels-tags-label{background:transparent;color:var(--ink-soft);padding-inline-start:0}
 </style>
 </head>
 <body>
@@ -145,6 +170,7 @@
       </span>
     </a>
         <nav class="nav">
+      <a href="#categories">الأقسام</a>
       <a href="#products">المنتجات</a>
       <a href="#learn">تعلّمي</a>
       <a href="gallery.html">المعرض</a>
@@ -210,6 +236,44 @@
           <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
           <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">الأقسام</span>
+          <h2>اختاري القسم الأول، وبعدين القطعة</h2>
+          <p>شغلنا مقسّم تلات أقسام واضحة — كل قسم فيه صوره وتفاصيله، وبعدها تختاري القطعة اللي عجبتك.</p>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-card reveal" href="#products" data-jump-cat="bags">
+          <img src="assets/img/gallery/g045.jpg" alt="شنط كروشيه هاند ميد من صنع بحب" loading="lazy" decoding="async">
+          <span class="cat-card-body">
+            <h3>شنط كروشيه</h3>
+            <p>شنط كتف وظهر بخيط مكرمية فرنساوي على فتلة واحدة رفيعة، وغرزة الفشارة — خفيفة وشيك في نفس الوقت.</p>
+            <span class="cat-count" data-count-cat="bags"></span>
+          </span>
+        </a>
+        <a class="cat-card reveal" data-delay="80" href="#products" data-jump-cat="macrame">
+          <img src="assets/img/gallery/g122.jpg" alt="مكرمية ديكور حائط من صنع بحب" loading="lazy" decoding="async">
+          <span class="cat-card-body">
+            <h3>مكرمية وديكور</h3>
+            <p>ديكور حائط مكرمية بخيوط قطن طبيعية على جزع شجرة طبيعي — عقدة فوق عقدة، من غير إبر.</p>
+            <span class="cat-count" data-count-cat="macrame"></span>
+          </span>
+        </a>
+        <a class="cat-card reveal" data-delay="160" href="#products" data-jump-cat="kids">
+          <img src="assets/img/p3.jpg" alt="شنطة أطفال كروشيه من صنع بحب" loading="lazy" decoding="async">
+          <span class="cat-card-body">
+            <h3>شنط أطفال</h3>
+            <p>شنط صغيرة للأطفال بتفاصيل لطيفة، ومتاح تنفيذ الشكل اللي تحبيه حسب الطلب.</p>
+            <span class="cat-count" data-count-cat="kids"></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -312,6 +376,7 @@
           </span>
           <span class="reel-meta">
             <strong>شنط كروشيه</strong>
+            <span class="reel-hook">شنطة واحدة تكفي؟ 👀</span>
             <span>هاند ميد غرزة غرزة — اختاري لونك وخلي ستايلك مختلف.</span>
             <a class="reel-open" href="https://drive.google.com/file/d/1miXXzOBVeQYJRxB-xYj7OQuEwEiMYXGW/view" target="_blank" rel="noopener">افتحيه في درايف</a>
           </span>
@@ -325,6 +390,7 @@
           </span>
           <span class="reel-meta">
             <strong>مكرمية وديكور</strong>
+            <span class="reel-hook">حيطة فاضية؟ عقدة واحدة تغيّرها 🪢</span>
             <span>عقدة بعقدة — حيطة فاضية بقت لوحة فنية.</span>
             <a class="reel-open" href="https://drive.google.com/file/d/1sfMO7T42f1cY0E6Ctt639kR-qdJOxpJ1/view" target="_blank" rel="noopener">افتحيه في درايف</a>
           </span>
@@ -338,6 +404,7 @@
           </span>
           <span class="reel-meta">
             <strong>حكاية البراند</strong>
+            <span class="reel-hook">خيط واحد غيّر كل حاجة 🧶</span>
             <span>من ٢٠١٥… وخيط واحد غيّر كل حاجة.</span>
             <a class="reel-open" href="https://drive.google.com/file/d/1QGt4CoPd-HD_jKsa8LyYIvecYb7xe9sG/view" target="_blank" rel="noopener">افتحيه في درايف</a>
           </span>
@@ -351,12 +418,19 @@
           </span>
           <span class="reel-meta">
             <strong>من صفحة يارا</strong>
+            <span class="reel-hook">قرّبي على التفاصيل 👀</span>
             <span>تفاصيل الشغل قريبة — زي ما اتصورت أول مرة.</span>
             <a class="reel-open" href="https://drive.google.com/file/d/15AcAS4lExdOTWmdDczgf9yMwo2vm7APo/view" target="_blank" rel="noopener">افتحيه في درايف</a>
           </span>
         </article>
       </div>
       <p class="reels-note">الفيديوهات متضمنة من درايف — دوسي على أي ريل عشان يتشغل. للطلب والاستفسار راسلونا على الصفحة.</p>
+      <div class="reels-tags">
+        <span class="reels-tags-label">هاشتاقات الريلز:</span>
+        <span dir="ltr">#شنط_هاند_ميد</span>
+        <span dir="ltr">#كروشيه</span>
+        <span dir="ltr">#هاند_ميد_مصر</span>
+      </div>
       <div class="section-cta reveal">
         <p><strong>السعر عند التواصل على واتساب</strong> · بنتفق على التفاصيل والمدة قبل التنفيذ.</p>
         <div class="section-cta-actions">
@@ -373,7 +447,7 @@
         <div>
           <span class="eyebrow">تعلّمي معانا</span>
           <h2>سلايدات تعليمية: إزاي تختاري شنطة كروشيه هاند ميد</h2>
-          <p>ثلاث سلاسل قصيرة بكلام يارا نفسها — اسحبي بإيدك على السلايدات، من غير أسعار ولا مدد.</p>
+          <p>أربع سلاسل قصيرة بكلام يارا نفسها — اسحبي بإيدك على السلايدات، من غير أسعار ولا مدد.</p>
         </div>
       </div>
       <div class="caro-list">
@@ -502,6 +576,46 @@
           <button type="button" data-caro-next aria-label="السلايد اللي بعده">‹</button>
         </div>
       </article>
+      <article class="caro reveal" data-caro aria-label="ليه سعر الهاند ميد مش تمن الخيط بس؟">
+        <div class="caro-head">
+          <h3>ليه سعر الهاند ميد مش تمن الخيط بس؟</h3>
+          <span class="caro-count">٦ سلايدات</span>
+        </div>
+        <div class="caro-track" tabindex="0" aria-label="سلايدات ليه سعر الهاند ميد مش تمن الخيط بس؟">
+        <div class="caro-slide caro-hook">
+          <span class="caro-num">١ / ٦</span>
+          <p class="caro-text">سعر القطعة الهاند ميد مش تمن الخيط بس 🧶 اسحبي عشان تكمّلي</p>
+          <span class="caro-img"><img src="assets/img/gallery/g045.jpg" alt="شغل صنع بحب" loading="lazy"></span>
+        </div>
+        <div class="caro-slide ">
+          <span class="caro-num">٢ / ٦</span>
+          <p class="caro-text">لأن وراها وقت تنفيذ قطعة قطعة، غرزة بغرزة وعقدة بعقدة</p>
+        </div>
+        <div class="caro-slide ">
+          <span class="caro-num">٣ / ٦</span>
+          <p class="caro-text">ولأن الخامة المختارة بعناية بتفرق في الشكل والتحمل، زي خيط المكرمية الفرنساوي في شنطنا</p>
+          <span class="caro-img"><img src="assets/img/gallery/g078.jpg" alt="شغل صنع بحب" loading="lazy"></span>
+        </div>
+        <div class="caro-slide ">
+          <span class="caro-num">٤ / ٦</span>
+          <p class="caro-text">ولأنك تقدري تطلبي اللون والشكل اللي يناسبك، مش قطعة جاهزة من على الرف</p>
+        </div>
+        <div class="caro-slide ">
+          <span class="caro-num">٥ / ٦</span>
+          <p class="caro-text">ولأن التفاصيل بتتراجع وهي بتتعمل لحد ما تطلع بأفضل شكل ممكن</p>
+          <span class="caro-img"><img src="assets/img/gallery/g103.jpg" alt="شغل صنع بحب" loading="lazy"></span>
+        </div>
+        <div class="caro-slide caro-cta">
+          <span class="caro-num">٦ / ٦</span>
+          <p class="caro-text">لو بتحبي القطع اللي ليها حكاية، شوفي شغلنا على yaramade.web.app واطلبي من رسائل الصفحة 📩</p>
+          <span class="caro-img"><img src="assets/img/gallery/g062.jpg" alt="شغل صنع بحب" loading="lazy"></span>
+        </div>
+        </div>
+        <div class="caro-nav">
+          <button type="button" data-caro-prev aria-label="السلايد اللي قبله">›</button>
+          <button type="button" data-caro-next aria-label="السلايد اللي بعده">‹</button>
+        </div>
+      </article>
       </div>
       <p class="caro-hint">السلايدات دي نفسها تنفع بوستات للصفحة — جاهزة للنشر بكلمة الدكتور.</p>
       <div class="section-cta reveal">
@@ -509,6 +623,40 @@
         <div class="section-cta-actions">
           <a class="btn btn-wa btn-sm" data-wa-link href="#" aria-disabled="true">اطلبي على واتساب</a>
           <a class="btn btn-ghost btn-sm" href="#order">إزاي تطلبي</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="trust">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">قبل ما تطلبي</span>
+          <h2>ليه تطلبي من صنع بحب؟</h2>
+          <p>قبل السعر، دي الحاجات اللي بتخلي القطعة تستاهل تطلبها من صاحبتها على طول.</p>
+        </div>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item reveal">
+          <h4>كل قطعة بإيد يارا</h4>
+          <p>مفيش قطعتين زي بعض بالظبط — كل قطعة بتتعمل بالإيد وبحب، فالتفاصيل بتختلف شوية من قطعة للتانية.</p>
+        </div>
+        <div class="trust-item reveal" data-delay="70">
+          <h4>صور وكلام من عندها</h4>
+          <p>الصور حقيقية من شغلها، والوصف اللي بتقراي هنا من كابشناتها هي — مفيش كلام مركّب ولا صور من بره.</p>
+        </div>
+        <div class="trust-item reveal" data-delay="140">
+          <h4>تنفيذ على ذوقك</h4>
+          <p>متاح تنفيذ أي شكل أو تصميم حسب الطلب، مش بس اللي معروض في الأقسام.</p>
+        </div>
+        <div class="trust-item reveal" data-delay="210">
+          <h4>من أول خيط سنة ٢٠١٥</h4>
+          <p>حكاية يارا مع الكروشيه بدأت سنة ٢٠١٥ ورجعت له أكتر من مرة بحب أكبر، وكل قطعة وراها سنين شغل وتجربة.</p>
+        </div>
+        <div class="trust-item reveal" data-delay="280">
+          <h4>شحن لكل المحافظات</h4>
+          <p>متاح الشحن لجميع المحافظات، والسعر والمدة وطريقة الدفع بنتفق عليهم معاك قبل التنفيذ.</p>
         </div>
       </div>
     </div>
@@ -545,6 +693,10 @@
         <details>
           <summary>السعر إزاي بيتحدد؟</summary>
           <div class="faq-a"><p>السعر عند التواصل على واتساب، وبيتحدد حسب المقاس والخيط اللي تختاريه.</p></div>
+        </details>
+        <details>
+          <summary>ليه سعر الهاند ميد مش تمن الخيط بس؟</summary>
+          <div class="faq-a"><p>لأن وراها وقت تنفيذ قطعة قطعة، غرزة بغرزة وعقدة بعقدة، وخامة مختارة بعناية بتفرق في الشكل والتحمل، زي خيط المكرمية الفرنساوي في شنطنا. وكمان التفاصيل بتتراجع وهي بتتعمل لحد ما تطلع بأفضل شكل، وتقدري تطلبي اللون والشكل اللي يناسبك بدل قطعة جاهزة من على الرف.</p></div>
         </details>
         <details>
           <summary>مدة التنفيذ قد إيه؟</summary>
@@ -626,6 +778,27 @@
   }
   var prodChips = window.YB ? YB.initChips({ barSel: "#prodChips", itemSel: "#grid .card", labelSel: "h3", emptyId: "prodEmpty" }) : null;
 
+  /* الأقسام: كارت القسم يفعّل فلتر الكاتيجوري ويوصل للمنتجات */
+  function fillCatCounts() {
+    var counts = {};
+    document.querySelectorAll("#grid .card").forEach(function (el) {
+      var k = el.getAttribute("data-cat") || "other";
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    document.querySelectorAll("[data-count-cat]").forEach(function (el) {
+      var n = counts[el.getAttribute("data-count-cat")] || 0;
+      el.textContent = n ? (n + " موديل") : "لسه بنضيف قطع هنا";
+    });
+  }
+  document.querySelectorAll("[data-jump-cat]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var k = a.getAttribute("data-jump-cat");
+      var chip = document.querySelector('#prodChips .chip[data-cat="' + k + '"]');
+      if (chip && !chip.hidden) chip.click();
+    });
+  });
+  fillCatCounts();
+
   function waLink(s, text){var n=String((s&&s.whatsapp)||"").replace(/[^\d]/g,"");var u;if(n){if(n.indexOf("0")===0)n="20"+n.slice(1);u="https://wa.me/"+n;}else if(s&&s.whatsappUser){u="https://wa.me/"+encodeURIComponent(String(s.whatsappUser).replace(/^@/,""));}else{return null;}if(text)u+="?text="+encodeURIComponent(text);return u;}
 
   Store.getSettings().then(function (s) {
@@ -660,6 +833,7 @@
         '<span class="price-note">السعر عند التواصل على واتساب</span><span class="card-cta">اطلبي القطعة</span></div></a>';
     }).join("");
     if (prodChips) prodChips.refresh();
+    fillCatCounts();
   });
 
 })();
