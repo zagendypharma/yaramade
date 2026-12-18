@@ -12,7 +12,7 @@
     heroText: "شنط كروشيه ومكرميه، كل واحدة بتتعمل لوحدها على مهلة، وبخيط بنختاره مع بعض.",
     story: "",
     whatsapp: "201029595563",
-    whatsappUser: "doctor_jimmy1",
+    whatsappUser: "",
     vodafone: "",
     instapay: "",
     instapayName: ""
